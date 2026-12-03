@@ -137,7 +137,13 @@ export default function PasswordCourse({
 
   const course = topicCourses.find((item) => item.id === "passwords")!;
   if (stage === "complete" && mode === "introduction") {
-    return <TopicComplete course={course} topicId="introduction" {...textSizeProps} />;
+    return (
+      <TopicComplete
+        course={course}
+        topicId="introduction"
+        {...textSizeProps}
+      />
+    );
   }
 
   if (stage === "reading") {
@@ -194,9 +200,8 @@ export default function PasswordCourse({
               </h2>
               <p>
                 Alla on listattuna erilaisia esimerkkisalasanoja ja niiden
-                arvioitu vahvuus. Klikkaamalla salasanaa
-                näet sen vahvuusarvion sekä kysymyksen salasanan vahvuuteen
-                liittyen.
+                arvioitu vahvuus. Klikkaamalla salasanaa näet sen vahvuusarvion
+                sekä kysymyksen salasanan vahvuuteen liittyen.
                 <br />
                 <br />
                 Jokaisessa kysymyksessä on yksi oikea vastaus. Pääset eteenpäin

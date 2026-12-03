@@ -7,134 +7,135 @@ export interface TheoryContent {
 }
 
 export const courseIntroductions: Record<string, TheoryContent> = {
-  "passwords": {
-  sections: [
-    {
-      heading: "Tervetuloa tutustumaan salasanoihin!",
-      paragraphs: [
-        "Salasanoja tarvitaan esimerkiksi sähköpostissa, verkkokaupoissa ja sosiaalisessa mediassa. Niiden avulla pidät omat tietosi suojassa.",
-        "Helposti muistettava salasana tuntuu houkuttelevalta. Jos se on lyhyt tai tuttu sana, muutkin voivat arvata sen. Onneksi salasanasta voi tehdä vahvemman melko helposti.",
-      ],
-    },
-    {
-      heading: "Miksi sähköpostin salasana on tärkeä?",
-      paragraphs: [
-        "Sähköpostiisi tulee viestejä läheisiltä ja eri palveluista. Sen kautta voit myös vaihtaa monien palveluiden unohtuneita salasanoja.",
-        "Jos joku pääsee sähköpostiisi, hän voi yrittää päästä myös muihin palveluihisi. Siksi sähköpostin salasanaan kannattaa kiinnittää erityistä huomiota. Älä käytä sitä muualla.",
-      ],
-    },
-    {
-      heading: "Millainen on hyvä salasana?",
-      paragraphs: [
-        "Hyvä salasana on pitkä ja vaikea arvata. Pyri vähintään 15 merkkiin.",
-        "Vältä helposti arvattavia tietoja, kuten omaa nimeäsi tai syntymäaikaasi. Valitse myös eri salasana jokaiseen palveluun.",
-        "Voit yhdistää useita sanoja, jotka eivät liity toisiinsa. Näin saat pitkän salasanan, jonka voit silti muistaa.",
-      ],
-    },
-    {
-      heading: "Muista nämä",
-      paragraphs: [
-        "1. Valitse pitkä salasana, jota muiden on vaikea arvata.",
-        "2. Käytä eri salasanaa jokaisessa palvelussa.",
-        "3. Suojaa sähköpostisi salasana erityisen hyvin.",
-      ],
-    },
-  ],
+  passwords: {
+    sections: [
+      {
+        heading: "Tervetuloa tutustumaan salasanoihin!",
+        paragraphs: [
+          "Salasanoja tarvitaan esimerkiksi sähköpostissa, verkkokaupoissa ja sosiaalisessa mediassa. Niiden avulla pidät omat tietosi suojassa.",
+          "Helposti muistettava salasana tuntuu houkuttelevalta. Jos se on lyhyt tai tuttu sana, muutkin voivat arvata sen. Onneksi salasanasta voi tehdä vahvemman melko helposti.",
+        ],
+      },
+      {
+        heading: "Miksi sähköpostin salasana on tärkeä?",
+        paragraphs: [
+          "Sähköpostiisi tulee viestejä läheisiltä ja eri palveluista. Sen kautta voit myös vaihtaa monien palveluiden unohtuneita salasanoja.",
+          "Jos joku pääsee sähköpostiisi, hän voi yrittää päästä myös muihin palveluihisi. Siksi sähköpostin salasanaan kannattaa kiinnittää erityistä huomiota. Älä käytä sitä muualla.",
+        ],
+      },
+      {
+        heading: "Millainen on hyvä salasana?",
+        paragraphs: [
+          "Hyvä salasana on pitkä ja vaikea arvata. Pyri vähintään 15 merkkiin.",
+          "Vältä helposti arvattavia tietoja, kuten omaa nimeäsi tai syntymäaikaasi. Valitse myös eri salasana jokaiseen palveluun.",
+          "Voit yhdistää useita sanoja, jotka eivät liity toisiinsa. Näin saat pitkän salasanan, jonka voit silti muistaa.",
+        ],
+      },
+      {
+        heading: "Muista nämä",
+        paragraphs: [
+          "1. Valitse pitkä salasana, jota muiden on vaikea arvata.",
+          "2. Käytä eri salasanaa jokaisessa palvelussa.",
+          "3. Suojaa sähköpostisi salasana erityisen hyvin.",
+        ],
+      },
+    ],
   },
-  "phishing": {
-  sections: [
-    {
-      heading: "Tervetuloa tutkimaan epäilyttäviä viestejä!",
-      paragraphs: [
-        "Sähköpostiin ja puhelimeen tulee viestejä joka päivä. Suurin osa on tavallisia yhteydenottoja, mutta joukossa voi olla myös huijauksia.",
-        "Huijausviestien merkkejä voi oppia huomaamaan. Tällä kurssilla pääset tutkimaan viestejä ja harjoittelemaan, miten niihin kannattaa suhtautua.",
-      ],
-    },
-    {
-      heading: "Mitä on tietojenkalastelu?",
-      paragraphs: [
-        "Tietojenkalastelu tarkoittaa huijausta, jossa sinulta yritetään saada salaisia tietoja. Huijari voi esimerkiksi esiintyä pankin työntekijänä ja pyytää pankkitunnuksiasi.",
-        "Huijaus voi tulla sähköpostissa, tekstiviestissä tai sosiaalisessa mediassa. Viestin linkki saattaa johtaa sivulle, joka näyttää aidolta mutta on huijarin tekemä.",
-        "Vahvakaan salasana ei suojaa sinua, jos se päätyy huijarille. Mieti siis aina, mihin tietojasi pyydetään.",
-      ],
-    },
-    {
-      heading: "Mistä huijausviestin voi tunnistaa?",
-      paragraphs: [
-        "Huijari saattaa yrittää kiirehtiä sinua. Viestissä voidaan esimerkiksi väittää, että tilisi suljetaan heti, ellet toimi.",
-        "Viesti voi muistuttaa paketin saapumisilmoitusta tai läheisen avunpyyntöä. Tuttu aihe saa sen helposti tuntumaan aidolta.",
-        "Huijausviestissä voi olla sujuvaa suomea, ja sen kuvat voivat näyttää aidoilta. Älä siis luota pelkkään ulkoasuun. Mieti myös, mitä viestissä pyydetään tekemään.",
-      ],
-    },
-    {
-      heading: "Muita epäilyttäviä merkkejä",
-      paragraphs: [
-        "Yllättävä voitto: Saat viestin arvontavoitosta, vaikka et ole osallistunut arvontaan.",
-        "Outo osoite: Viesti näyttää tulevan pankilta, mutta lähettäjän osoite tai viestin linkki näyttää kummalliselta.",
-        "Salailu tai outo liite: Sinua kielletään kysymästä neuvoa tai pyydetään avaamaan tiedosto, jota et odottanut.",
-      ],
-    },
-    {
-      heading: "Huijari voi myös soittaa",
-      paragraphs: [
-        "Huijari voi soittaa ja väittää olevansa pankista, poliisista tai muusta luottamuksellisesta palvelusta. Hän saattaa sanoa, että tililläsi on ongelma ja asia pitää hoitaa heti.",
-        "Soittaja voi pyytää pankkitunnuksia, vahvistuskoodia tai rahojen siirtämistä ”turvatilille”. Oikea pankki tai poliisi ei pyydä sinua toimimaan näin.",
-        "Puhelimessa näkyvä numero voi näyttää tutulta, vaikka soittaja olisi huijari.",
-      ],
-    },
-    {
-      heading: "Muista nämä",
-      paragraphs: [
-        "1. Kiire ja salaisten tietojen pyytäminen ovat varoitusmerkkejä.",
-        "2. Aidolta näyttävä viesti tai uskottava puhelu voi olla huijaus.",
-        "3. Älä anna salasanoja tai pankkitunnuksia viestin tai puhelun pyynnöstä.",
-      ],
-    },
-  ],
+  phishing: {
+    sections: [
+      {
+        heading: "Tervetuloa tutkimaan epäilyttäviä viestejä!",
+        paragraphs: [
+          "Sähköpostiin ja puhelimeen tulee viestejä joka päivä. Suurin osa on tavallisia yhteydenottoja, mutta joukossa voi olla myös huijauksia.",
+          "Huijausviestien merkkejä voi oppia huomaamaan. Tällä kurssilla pääset tutkimaan viestejä ja harjoittelemaan, miten niihin kannattaa suhtautua.",
+        ],
+      },
+      {
+        heading: "Mitä on tietojenkalastelu?",
+        paragraphs: [
+          "Tietojenkalastelu tarkoittaa huijausta, jossa sinulta yritetään saada salaisia tietoja. Huijari voi esimerkiksi esiintyä pankin työntekijänä ja pyytää pankkitunnuksiasi.",
+          "Huijaus voi tulla sähköpostissa, tekstiviestissä tai sosiaalisessa mediassa. Viestin linkki saattaa johtaa sivulle, joka näyttää aidolta mutta on huijarin tekemä.",
+          "Vahvakaan salasana ei suojaa sinua, jos se päätyy huijarille. Mieti siis aina, mihin tietojasi pyydetään.",
+        ],
+      },
+      {
+        heading: "Mistä huijausviestin voi tunnistaa?",
+        paragraphs: [
+          "Huijari saattaa yrittää kiirehtiä sinua. Viestissä voidaan esimerkiksi väittää, että tilisi suljetaan heti, ellet toimi.",
+          "Viesti voi muistuttaa paketin saapumisilmoitusta tai läheisen avunpyyntöä. Tuttu aihe saa sen helposti tuntumaan aidolta.",
+          "Huijausviestissä voi olla sujuvaa suomea, ja sen kuvat voivat näyttää aidoilta. Älä siis luota pelkkään ulkoasuun. Mieti myös, mitä viestissä pyydetään tekemään.",
+        ],
+      },
+      {
+        heading: "Muita epäilyttäviä merkkejä",
+        paragraphs: [
+          "Yllättävä voitto: Saat viestin arvontavoitosta, vaikka et ole osallistunut arvontaan.",
+          "Outo osoite: Viesti näyttää tulevan pankilta, mutta lähettäjän osoite tai viestin linkki näyttää kummalliselta.",
+          "Salailu tai outo liite: Sinua kielletään kysymästä neuvoa tai pyydetään avaamaan tiedosto, jota et odottanut.",
+        ],
+      },
+      {
+        heading: "Huijari voi myös soittaa",
+        paragraphs: [
+          "Huijari voi soittaa ja väittää olevansa pankista, poliisista tai muusta luottamuksellisesta palvelusta. Hän saattaa sanoa, että tililläsi on ongelma ja asia pitää hoitaa heti.",
+          "Soittaja voi pyytää pankkitunnuksia, vahvistuskoodia tai rahojen siirtämistä ”turvatilille”. Oikea pankki tai poliisi ei pyydä sinua toimimaan näin.",
+          "Puhelimessa näkyvä numero voi näyttää tutulta, vaikka soittaja olisi huijari.",
+        ],
+      },
+      {
+        heading: "Muista nämä",
+        paragraphs: [
+          "1. Kiire ja salaisten tietojen pyytäminen ovat varoitusmerkkejä.",
+          "2. Aidolta näyttävä viesti tai uskottava puhelu voi olla huijaus.",
+          "3. Älä anna salasanoja tai pankkitunnuksia viestin tai puhelun pyynnöstä.",
+        ],
+      },
+    ],
   },
   "financial-fraud": {
-  sections: [
-    {
-      heading: "Tervetuloa pohtimaan luottamusta verkossa!",
-      paragraphs: [
-        "Verkossa voi tutustua uusiin ihmisiin ja löytää kiinnostavia sijoitustarjouksia. Uusi tuttavuus tai hyvältä kuulostava tarjous voi innostaa.",
-        "Huijari voi yrittää päästä lähellesi olemalla ystävällinen ja osoittamalla kiinnostusta. Kun luottamus kasvaa, hän saattaa alkaa pyytää rahaa.",
-        "Uusiin ihmisiin ja mahdollisuuksiin voi suhtautua avoimesti. Silti kannattaa tuntea muutama merkki, joka voi paljastaa huijauksen.",
-      ],
-    },
-    {
-      heading: "Mitä ovat sijoitushuijaukset?",
-      paragraphs: [
-        "Sijoitushuijauksessa sinua houkutellaan sijoittamaan rahaa. Sijoitusta ei ehkä ole edes olemassa, vaan rahat menevät huijarille.",
-        "Huijari voi esiintyä sijoitusasiantuntijana. Hän saattaa luvata suuria voittoja ilman riskiä tai näyttää keksittyjä tuottolukuja.",
-        "Tarjoukseen voi törmätä verkkomainoksessa, sosiaalisessa mediassa tai omissa viesteissä. Huijauksen kohteeksi voi joutua kuka tahansa.",
-      ],
-    },
-    {
-      heading: "Mitä ovat romanssihuijaukset?",
-      paragraphs: [
-        "Romanssihuijauksessa huijari teeskentelee olevansa kiinnostunut läheisestä suhteesta. Todellisuudessa hän yrittää saada sinulta rahaa.",
-        "Tuttavuus voi alkaa seuranhakupalvelussa tai sosiaalisessa mediassa. Huijari saattaa käyttää väärää nimeä ja kuvia. Viestittely voi jatkua kuukausia.",
-        "Myöhemmin huijari voi pyytää rahaa esimerkiksi matkakuluihin tai äkilliseen hätään. Jos kieltäydyt, hän voi yrittää saada sinut tuntemaan syyllisyyttä.",
-      ],
-    },
-    {
-      heading: "Kurssin tehtävät",
-      characterPortrait: true,
-      paragraphs: [
-        "Kurssin tehtävissä tapaat Raijan ja hänen ystävänsä Simon. Raija on tutustunut uuteen ihmiseen verkossa. Simo taas on saanut kiinnostavan sijoitustarjouksen.",
-        "Pääset auttamaan heitä huomaamaan epäilyttäviä tilanteita ja miettimään, miten niissä kannattaa toimia.",
-      ],
-    },
-    {
-      heading: "Muista nämä",
-      paragraphs: [
-        "1. Huijari voi rakentaa luottamusta ystävällisyydellä ja kehuilla.",
-        "2. Suuret tuottolupaukset ja toistuvat rahapyynnöt ovat varoitusmerkkejä.",
-        "3. Huijauksen kohteeksi voi joutua kuka tahansa.",
-      ],
-    },
-  ],
+    sections: [
+      {
+        heading: "Tervetuloa pohtimaan luottamusta verkossa!",
+        paragraphs: [
+          "Verkossa voi tutustua uusiin ihmisiin ja löytää kiinnostavia sijoitustarjouksia. Uusi tuttavuus tai hyvältä kuulostava tarjous voi innostaa.",
+          "Huijari voi yrittää päästä lähellesi olemalla ystävällinen ja osoittamalla kiinnostusta. Kun luottamus kasvaa, hän saattaa alkaa pyytää rahaa.",
+          "Uusiin ihmisiin ja mahdollisuuksiin voi suhtautua avoimesti. Silti kannattaa tuntea muutama merkki, joka voi paljastaa huijauksen.",
+        ],
+      },
+      {
+        heading: "Mitä ovat sijoitushuijaukset?",
+        paragraphs: [
+          "Sijoitushuijauksessa sinua houkutellaan sijoittamaan rahaa. Sijoitusta ei ehkä ole edes olemassa, vaan rahat menevät huijarille.",
+          "Huijari voi esiintyä sijoitusasiantuntijana. Hän saattaa luvata suuria voittoja ilman riskiä tai näyttää keksittyjä tuottolukuja.",
+          "Tarjoukseen voi törmätä verkkomainoksessa, sosiaalisessa mediassa tai omissa viesteissä. Huijauksen kohteeksi voi joutua kuka tahansa.",
+        ],
+      },
+      {
+        heading: "Mitä ovat romanssihuijaukset?",
+        paragraphs: [
+          "Romanssihuijauksessa huijari teeskentelee olevansa kiinnostunut läheisestä suhteesta. Todellisuudessa hän yrittää saada sinulta rahaa.",
+          "Tuttavuus voi alkaa seuranhakupalvelussa tai sosiaalisessa mediassa. Huijari saattaa käyttää väärää nimeä ja kuvia. Viestittely voi jatkua kuukausia.",
+          "Myöhemmin huijari voi pyytää rahaa esimerkiksi matkakuluihin tai äkilliseen hätään. Jos kieltäydyt, hän voi yrittää saada sinut tuntemaan syyllisyyttä.",
+        ],
+      },
+      {
+        heading: "Muista nämä",
+        paragraphs: [
+          "1. Huijarit rakentavat luottamusta ystävällisyydellä ja kehuilla.",
+          "2. Jos jokin vaikuttaa liian hyvältä ollakseen totta, se tuskin on totta.",
+          "3. Huijauksen kohteeksi voi joutua kuka tahansa.",
+          "4. Jos epäilet huijausta, älä maksa lisää. Ota yhteyttä pankkiin ja tee rikosilmoitus tai nettivinkki.",
+        ],
+      },
+      {
+        heading: "Kurssin tehtävät",
+        characterPortrait: true,
+        paragraphs: [
+          "Kurssin tehtävissä tapaat Raijan ja hänen ystävänsä Simon. Raija on tutustunut uuteen ihmiseen verkossa. Simo taas on saanut kiinnostavan sijoitustarjouksen.",
+          "Pääset auttamaan heitä huomaamaan epäilyttäviä tilanteita ja miettimään, miten niissä kannattaa toimia.",
+        ],
+      },
+    ],
   },
 };
 
@@ -180,7 +181,7 @@ export const passwordTheory: TheoryContent = {
     {
       heading: "Muista nämä",
       paragraphs: [
-        "1. Kaikkia salasanoja ei tarvitse muistaa ulkoa. Voit säilyttää ne turvallisesti vihkossa tai hallintaohjelmassa.",
+        "1. Kaikkia salasanoja ei tarvitse muistaa ulkoa. Voit säilyttää ne turvallisesti vihossa tai hallintaohjelmassa.",
         "2. Suojaa tärkeät tilit myös toisella varmistuksella, jos palvelu tarjoaa sitä.",
         "3. Älä hyväksy kirjautumispyyntöä tai kerro koodia, jos et itse ole kirjautumassa.",
       ],
@@ -271,7 +272,6 @@ export const investmentTheory: TheoryContent = {
       paragraphs: [
         "1. Suuret tuottolupaukset ilman riskejä ja sijoittamisen salailu muilta ovat varoitusmerkkejä.",
         "2. Aidolta näyttävä sivu tai tunnetun henkilön kuva ei todista sijoitusta luotettavaksi.",
-        "3. Jos epäilet huijausta, älä maksa lisää. Ota yhteyttä pankkiin ja tee rikosilmoitus tai nettivinkki.",
       ],
     },
   ],
@@ -299,7 +299,7 @@ export const romanceTheory: TheoryContent = {
       heading: "Millaisia rahapyyntöjä huijari voi esittää?",
       paragraphs: [
         "Huijari voi kertoa sairastuneensa tai tarvitsevansa rahaa yhteiseen tapaamiseen. Uusia rahapyyntöjä saattaa tulla yhä uudelleen.",
-        "Huijari saattaa pyytää lahjakorttia. Jos lähetät hänelle kortin koodin, hän voi käyttää sen arvon ilman itse korttia.",
+        "Huijari saattaa pyytää lahjakorttia. Jos lähetät hänelle kortin koodin, hän voi käyttää sen arvon ilman itse korttia. Lahjakorttien käyttöä on vaikeampaa jäljittää tilisiirtoihin verrattuna.",
         "Joskus huijari suosittelee myös sijoitusta. Jos kieltäydyt antamasta rahaa, hän saattaa väittää, ettet välitä hänestä tarpeeksi.",
       ],
     },
@@ -315,8 +315,7 @@ export const romanceTheory: TheoryContent = {
       heading: "Muista nämä",
       paragraphs: [
         "1. Pitkä viestittely tai aidolta näyttävät kuvat eivät yksin todista, että uusi tuttavuus on rehellinen.",
-        "2. Toistuvat rahapyynnöt, salailu ja painostus ovat syitä pysähtyä miettimään.",
-        "3. Jos epäilet huijausta, älä lähetä lisää rahaa. Pyydä tukea ja ota tarvittaessa yhteyttä pankkiin.",
+        "2. Toistuvat rahapyynnöt, salailu ja painostus ovat syitä pysähtyä miettimään suhdetta.",
       ],
     },
   ],

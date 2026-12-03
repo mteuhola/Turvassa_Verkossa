@@ -35,8 +35,7 @@ export const safeResponseScenarios = [
         choices: [
           {
             label: "Merkitsen viestin roskapostiksi.",
-            feedback:
-              "Oikein. Kirjasto vahvisti, ettei maksupyyntö ole aito.",
+            feedback: "Oikein. Kirjasto vahvisti, ettei maksupyyntö ole aito.",
             correct: true,
           },
           {

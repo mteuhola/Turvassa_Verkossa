@@ -17,7 +17,9 @@ export default function PhishingCourse({
   ...textSizeProps
 }: TextSizeProps & ActivityProgressProps & { onReturnTheory?: () => void }) {
   const [found, setFound] = useState<string[]>([]);
-  const [visibleDestination, setVisibleDestination] = useState<string | null>(null);
+  const [visibleDestination, setVisibleDestination] = useState<string | null>(
+    null,
+  );
   const [activeClue, setActiveClue] = useState<{
     part: (typeof emailParts)[number];
     anchor: HTMLElement;
@@ -56,9 +58,7 @@ export default function PhishingCourse({
           aria-label={`${discovered ? "Löydetty" : "Merkitse epäilyttäväksi"}: ${part.text}`}
           onClick={(event) => inspect(part, event.currentTarget)}
         >
-          {discovered
-            ? "Löydetty"
-            : "Merkitse epäilyttäväksi"}
+          {discovered ? "Löydetty" : "Merkitse epäilyttäväksi"}
         </button>
         <span className={styles.emailPart} data-found={discovered}>
           {linkText ? (
@@ -72,9 +72,13 @@ export default function PhishingCourse({
                 className={styles.inspectDestination}
                 aria-expanded={visibleDestination === id}
                 aria-controls={`destination-${id}`}
-                onClick={() => setVisibleDestination(visibleDestination === id ? null : id)}
+                onClick={() =>
+                  setVisibleDestination(visibleDestination === id ? null : id)
+                }
               >
-                {visibleDestination === id ? "Piilota kohdeosoite" : "Näytä kohdeosoite"}
+                {visibleDestination === id
+                  ? "Piilota kohdeosoite"
+                  : "Näytä kohdeosoite"}
               </button>
               <span id={`destination-${id}`} hidden={visibleDestination !== id}>
                 Kohdeosoite: {destination}
@@ -90,7 +94,13 @@ export default function PhishingCourse({
 
   if (complete) {
     const course = topicCourses.find((item) => item.id === "phishing")!;
-    return <TopicComplete course={course} topicId="introduction" {...textSizeProps} />;
+    return (
+      <TopicComplete
+        course={course}
+        topicId="introduction"
+        {...textSizeProps}
+      />
+    );
   }
 
   return (
@@ -108,11 +118,12 @@ export default function PhishingCourse({
             </h1>
             <p>
               Tutki sähköpostia ja etsi siitä varoitusmerkkejä. Valitse
-              epäilyttävä kohta viestin vierestä "Merkitse epäilyttäväksi"-painikkeella. Voit tutkia viestin eri
-              osioita, kuten aihetta, lähettäjää, tekstiä ja liitettä. Kaikki
-              valittavat kohdat eivät ole varoitusmerkkejä. Kun löydät
-              varoitusmerkin, lue sen selitys ja valitse ”Ymmärsin, jatka” ennen
-              seuraavan havainnon tekemistä.
+              epäilyttävä kohta viestin vierestä "Merkitse
+              epäilyttäväksi"-painikkeella. Voit tutkia viestin eri osioita,
+              kuten aihetta, lähettäjää, tekstiä ja liitettä. Kaikki valittavat
+              kohdat eivät ole varoitusmerkkejä. Kun löydät varoitusmerkin, lue
+              sen selitys ja valitse ”Ymmärsin, jatka” ennen seuraavan havainnon
+              tekemistä.
             </p>
             <p>
               Oikean pankin osoite on tässä esimerkissä{" "}

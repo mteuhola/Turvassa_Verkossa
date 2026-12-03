@@ -50,10 +50,17 @@
   font-weight: 500;
   cursor: pointer;
 }
-.aboutButton {
+.heroActions {
+  display: grid;
+  gap: 8px;
+  max-width: 100%;
   margin-left: auto;
+}
+.aboutButton {
   background: var(--surface);
   color: #513b2a;
+  text-align: center;
+  text-decoration: none;
 }
 .aboutButton:hover {
   background: var(--paper);

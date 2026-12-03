@@ -25,9 +25,15 @@ export default function TopicComplete({
 
   return (
     <div data-course={course.id}>
-      <Navbar {...textSizeProps} backTo={course.path} backLabel="Takaisin aiheisiin" />
+      <Navbar
+        {...textSizeProps}
+        backTo={course.path}
+        backLabel="Takaisin aiheisiin"
+      />
       <CourseBook className={styles.main}>
-        <h1 ref={heading} tabIndex={-1}>{topic.title} suoritettu</h1>
+        <h1 ref={heading} tabIndex={-1}>
+          {topic.title} suoritettu
+        </h1>
         <CompletionBadge />
         <TopicCompletionProgress />
         <Link className={styles.next} to={next?.path ?? course.path}>

@@ -46,15 +46,23 @@ export default function CourseSelection({
         <header className={styles.hero}>
           <div className={styles.heroHeading}>
             <h1>Tervetuloa oppimaan!</h1>
-            <button
-              type="button"
-              className={styles.aboutButton}
-              aria-haspopup="dialog"
-              aria-controls="about-site-dialog"
-              onClick={() => aboutDialog.current?.showModal()}
-            >
-              Mikä tämä sivusto on?
-            </button>
+            <div className={styles.heroActions}>
+              <button
+                type="button"
+                className={styles.aboutButton}
+                aria-haspopup="dialog"
+                aria-controls="about-site-dialog"
+                onClick={() => aboutDialog.current?.showModal()}
+              >
+                Mikä tämä sivusto on?
+              </button>
+              <a
+                className={styles.aboutButton}
+                href="/kurssien-tiivistelma.pdf"
+              >
+                Avaa kurssien tiivistelmä (PDF)
+              </a>
+            </div>
           </div>
           <p>
             Täällä voit harjoitella turvallista verkon käyttöä. Voit edetä omaan
@@ -120,25 +128,24 @@ export default function CourseSelection({
           <p id="about-site-description">
             Tämä sivusto on osa tietotekniikan diplomityötä, jossa arvioidaan
             pelillisen oppimisympäristön vaikutusta tietoturvataitojen
-            oppimiseen. 
+            oppimiseen.
             <br />
             <br />
-            Sivuston on tarkoitus tarjota
-            käyttäjilleen hyödyllistä ja opettavaa sisältöä, joten palautteen
-            antaminen on arvostettua! Palautetta on mahdollista antaa päävalikon
-            alareunasta <strong>Anna palautetta</strong> -painikkeen kautta.
+            Sivuston on tarkoitus tarjota käyttäjilleen hyödyllistä ja opettavaa
+            sisältöä, joten palautteen antaminen on arvostettua! Palautetta on
+            mahdollista antaa päävalikon alareunasta{" "}
+            <strong>Anna palautetta</strong> -painikkeen kautta.
             <br />
             <br />
-            Sivusto ei kysy henkilökohtaisia tietojasi, eikä tänne tarvitse (tai ole edes mahdollista)
-            luoda käyttäjää edetäkseen tehtävissä. 
+            Sivusto ei kysy henkilökohtaisia tietojasi, eikä tänne tarvitse
+            luoda käyttäjää edetäkseen tehtävissä. Palautetta hyödynnetään
+            sisällön parantamisessa ja diplomityön aineistona.
             <br />
             <br />
             Mukavia oppimishetkiä sivuston parissa!
             <br />
             <br />
             Terveisin <strong>Markus Teuhola</strong>, sivuston ylläpitäjä
-            <br />
-            Sähköposti: markus.teuhola@gmail.com
           </p>
         </div>
         <footer className={styles.aboutFooter}>

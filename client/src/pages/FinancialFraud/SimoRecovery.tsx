@@ -169,7 +169,9 @@ export default function SimoRecovery({ onFinish }: { onFinish: () => void }) {
           <div role="status" aria-atomic="true">
             <p className={styles.feedback}>{answer?.feedback}</p>
             {answer && !answer.correct && (
-              <p><strong>Yritä uudelleen.</strong> Valitse toinen vastaus.</p>
+              <p>
+                <strong>Yritä uudelleen.</strong> Valitse toinen vastaus.
+              </p>
             )}
           </div>
           {answer?.correct && (

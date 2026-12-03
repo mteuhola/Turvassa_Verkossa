@@ -68,7 +68,7 @@ export const emailParts = [
     title: "Linkki vie eri kohteeseen kuin väittää",
     explanation:
       "Linkin tekstissä lukee pankin osoite, mutta oikeasti linkki vie toiselle sivustolle. Tarkista linkin kohde ennen kuin avaat sen.",
-    hint: "Valitse jälkimmäisen linkin alta \"Näytä linkin osoite\". Vertaa linkin osoitetta linkin tekstissä näkyvään osoitteeseen.",
+    hint: 'Valitse jälkimmäisen linkin alta "Näytä linkin osoite". Vertaa linkin osoitetta linkin tekstissä näkyvään osoitteeseen.',
   },
   {
     id: "attachment",

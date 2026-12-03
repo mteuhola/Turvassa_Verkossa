@@ -296,8 +296,9 @@ export default function SannaActivity({
                 Avaa Sannan salasanojen hallintaohjelma
               </h2>
               <p>
-                ”Taisin kirjoittaa pääsalasanani tälle lapulle. Tarvitsen pääsalasanaa hallintaohjelmaan pääsemisessä. 
-                Kokeilisitko, aukeaako ohjelma sillä?”
+                ”Taisin kirjoittaa pääsalasanani tälle lapulle. Tarvitsen
+                pääsalasanaa hallintaohjelmaan pääsemisessä. Kokeilisitko,
+                aukeaako ohjelma sillä?”
               </p>
               <p id="sanna-note">
                 Sannan lapussa lukee: <strong>{sannaMasterPassword}</strong>

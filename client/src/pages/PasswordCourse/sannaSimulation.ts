@@ -28,12 +28,12 @@ const sannaBestPractices = [
   },
   {
     id: "title",
-    text: "Kirjoitetaan salasanojen nimiksi itse salasana, esimerkiksi salasanalle \"mustikka4\" nimeksi \"mustikka4\".",
+    text: 'Kirjoitetaan salasanojen nimiksi itse salasana, esimerkiksi salasanalle "mustikka4" nimeksi "mustikka4".',
     correct: false,
   },
   {
     id: "names",
-    text: "Nimetään salasanat tunnistettavasti, esimerkiksi sähköpostin salasanalle nimeksi \"Sähköposti\".",
+    text: 'Nimetään salasanat tunnistettavasti, esimerkiksi sähköpostin salasanalle nimeksi "Sähköposti".',
     correct: true,
   },
   {

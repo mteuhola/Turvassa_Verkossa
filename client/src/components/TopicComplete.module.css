@@ -6,7 +6,10 @@
 
 .main h1 {
   margin: 0 0 16px;
-  font: 400 clamp(2rem, 1.75rem + 1vw, 2.875rem) / 1.25 "DM Serif Display", Georgia, serif;
+  font:
+    400 clamp(2rem, 1.75rem + 1vw, 2.875rem) / 1.25 "DM Serif Display",
+    Georgia,
+    serif;
 }
 
 .next {

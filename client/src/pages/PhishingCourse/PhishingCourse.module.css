@@ -404,7 +404,10 @@
   border-radius: 6px;
   background: var(--surface);
   color: var(--course-ink);
-  font: 500 1rem/1.4 "DM Sans", Arial, sans-serif;
+  font:
+    500 1rem/1.4 "DM Sans",
+    Arial,
+    sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -439,8 +442,10 @@
   background: #e6f1fb;
   border-color: var(--course-ink);
 }
-.emailSelectionRow:has(.markSuspicious:not([data-found="true"]):hover) .emailPart,
-.emailSelectionRow:has(.markSuspicious:not([data-found="true"]):focus-visible) .emailPart,
+.emailSelectionRow:has(.markSuspicious:not([data-found="true"]):hover)
+  .emailPart,
+.emailSelectionRow:has(.markSuspicious:not([data-found="true"]):focus-visible)
+  .emailPart,
 .emailSelectionRow[data-active="true"] .emailPart {
   background: #e6f1fb;
   outline: 2px solid var(--course-ink);

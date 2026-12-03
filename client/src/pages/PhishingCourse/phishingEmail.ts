@@ -6,7 +6,7 @@ export const emailParts = [
     suspicious: true,
     title: "Lähettäjän osoite",
     explanation:
-      "Näyttönimi voi olla mikä tahansa. Lähettäjän verkkotunnus tonttup4nkki.aasiakas eroaa harjoituksen pankin osoitteesta tonttupankki.asiakas. Myöskään tutulta näyttävä lähettäjä ei yksin takaa aitoutta.",
+      "Näyttönimi voi olla mikä tahansa. Lähettäjän nimi tonttup4nkki.aasiakas eroaa harjoituksen pankin osoitteesta tonttupankki.asiakas. Myöskään tutulta näyttävä lähettäjä ei yksin takaa aitoutta.",
     hint: "Vertaa lähettäjän @-merkin jälkeistä osaa pankin osoitteeseen.",
   },
   {
@@ -57,7 +57,7 @@ export const emailParts = [
     title: "Väärään osoitteeseen vievä linkki",
     explanation:
       "Linkin osoite ei ole harjoituksen pankin tonttupankki.asiakas. Pankin nimi osoitteen osana ei takaa aitoutta.",
-    hint: "Vertaa linkin verkkotunnusta harjoituksen pankin osoitteeseen.",
+    hint: "Vertaa linkin nimeä harjoituksen pankin osoitteeseen.",
   },
   {
     id: "fakeLink",
@@ -67,8 +67,8 @@ export const emailParts = [
     suspicious: true,
     title: "Linkki vie eri kohteeseen kuin väittää",
     explanation:
-      "Linkin teksti näyttää oikean osoitteen, mutta kun pidät hiiren osoitinta linkin päällä hetken, osoittimen viereen ilmestyvä teksti näyttää eri osoitteen. Tarkista linkin kohde ennen kuin klikkaat sitä.",
-    hint: "Pidä hiiren osoitinta jälkimmäisen linkin päällä hetken. Vertaa linkin tekstiä osoittimen viereen ilmestyvään osoitteeseen.",
+      "Linkin tekstissä lukee pankin osoite, mutta oikeasti linkki vie toiselle sivustolle. Tarkista linkin kohde ennen kuin avaat sen.",
+    hint: 'Valitse jälkimmäisen linkin alta "Näytä linkin osoite". Vertaa linkin osoitetta linkin tekstissä näkyvään osoitteeseen.',
   },
   {
     id: "attachment",

@@ -70,21 +70,6 @@
 .main.responsePractice {
   max-width: 90rem;
 }
-.main.introductionComplete {
-  max-width: 52rem;
-}
-.introductionComplete header {
-  margin-bottom: 32px;
-}
-.completionContent {
-  border-top: 1px solid var(--border);
-  padding-top: 32px;
-}
-.completionContent .actions {
-  align-items: center;
-  gap: 16px;
-  margin-top: 32px;
-}
 .recoveryQuestion {
   border: 0;
   padding: 0;
@@ -419,7 +404,10 @@
   border-radius: 6px;
   background: var(--surface);
   color: var(--course-ink);
-  font: 500 1rem/1.4 "DM Sans", Arial, sans-serif;
+  font:
+    500 1rem/1.4 "DM Sans",
+    Arial,
+    sans-serif;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -454,8 +442,10 @@
   background: #e6f1fb;
   border-color: var(--course-ink);
 }
-.emailSelectionRow:has(.markSuspicious:not([data-found="true"]):hover) .emailPart,
-.emailSelectionRow:has(.markSuspicious:not([data-found="true"]):focus-visible) .emailPart,
+.emailSelectionRow:has(.markSuspicious:not([data-found="true"]):hover)
+  .emailPart,
+.emailSelectionRow:has(.markSuspicious:not([data-found="true"]):focus-visible)
+  .emailPart,
 .emailSelectionRow[data-active="true"] .emailPart {
   background: #e6f1fb;
   outline: 2px solid var(--course-ink);
@@ -468,6 +458,18 @@
 }
 .emailLinkPart {
   position: relative;
+}
+.inspectDestination {
+  display: block;
+  min-height: 44px;
+  margin-block: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--course-ink);
+  font: inherit;
+  cursor: pointer;
 }
 .emailPartOverlay {
   position: absolute;
@@ -630,54 +632,29 @@
 .feedback {
   border-radius: 0;
 }
-.practiceBrief {
+.practiceMessage {
   max-width: 70ch;
+  border: 3px solid var(--course-notice-ink);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  overflow-wrap: anywhere;
 }
-.practiceGuide {
-  padding: 16px 20px;
-  background: #fff3c4;
-  color: #173c5c;
-  border: 1px solid #986500;
-  max-width: 70ch;
+.practiceMessage .emailHeader {
+  padding: 0;
+  background: var(--course-tint);
+  border-bottom-color: var(--course-ink);
 }
-.practiceBrowserLabel {
-  padding: 16px;
-  background: #173c5c;
+.practiceMessage .subject {
+  margin: 0;
+  padding: 14px var(--panel-padding);
+  background: var(--course-notice-ink);
   color: #fff;
-}
-.practiceBrowserLabel p {
-  margin: 8px 0 0;
-}
-.practiceHighlight {
-  outline: 4px solid #986500;
-  outline-offset: 4px;
-  background: #fff3c4;
-}
-.action.practiceHighlight,
-.practiceBrowserTabs button.practiceHighlight[aria-pressed] {
-  background: #ffe28a;
-  color: #173c5c;
-  border-color: #986500;
   font-weight: 700;
 }
-.action.practiceHighlight:hover {
-  background: #ffd45c;
-  color: #173c5c;
-}
-.practicePhone {
-  margin-block: 28px;
-  padding: clamp(16px, 4vw, 32px);
-  border: 1px solid #334b60;
-  border-radius: 12px;
-  max-width: 40rem;
-  background: var(--surface);
-}
-.practicePhone h2 {
-  margin-top: 0;
-}
-.practiceDecision.practiceHighlight {
-  padding: 16px;
-  margin-bottom: 16px;
+.practiceMessage .emailMetadata {
+  margin: 0;
+  padding: 16px var(--panel-padding);
 }
 .practiceAnswerChoices {
   display: grid;
@@ -689,79 +666,11 @@
   overflow-wrap: anywhere;
   min-height: 48px;
 }
-.practiceHighlight:focus-visible,
-.practiceHighlight :focus-visible {
-  outline: 3px solid #173c5c;
-  outline-offset: 2px;
-}
-.practiceBrowser {
-  margin-block: 28px;
-  border: 1px solid #334b60;
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--surface);
-}
-.practiceBrowserTabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 16px;
-  background: #e6f1fb;
-  border-bottom: 1px solid #334b60;
-}
-.practiceBrowserTabs button[aria-pressed="true"] {
-  background: #173c5c;
-  color: #fff;
-}
-.practiceBrowser .mailDesktop {
-  border: 0;
-  border-radius: 0;
-}
-.practiceBrowserPage {
-  padding: clamp(16px, 4vw, 32px);
-  min-height: 20rem;
-}
-.practiceBrowserPage > .small {
-  margin-top: 0;
-}
 .practiceDecision {
   margin-top: 32px;
   max-width: 70ch;
 }
-.practiceEvidence {
-  margin-top: 24px;
-  padding-block: 16px;
-  border-block: 1px solid var(--border);
-}
-.practiceEvidence h3 {
-  margin-top: 0;
-}
-.practiceEvidence li + li {
-  margin-top: 12px;
-}
 .practiceResult {
   margin-block: 32px;
   max-width: 70ch;
-}
-.practiceLoans {
-  list-style: none;
-  padding: 0;
-  margin-block: 24px;
-  border-top: 1px solid var(--border);
-}
-.practiceLoans li {
-  border-bottom: 1px solid var(--border);
-}
-.practiceLoans summary {
-  padding-block: 16px;
-  min-height: 48px;
-  color: var(--course-ink);
-  cursor: pointer;
-  font-weight: 500;
-}
-.practiceLoans dl {
-  margin: 0 0 24px;
-}
-.practiceBrowser > [role="status"] > p {
-  margin: 16px;
 }

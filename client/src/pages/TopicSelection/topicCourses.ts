@@ -71,7 +71,7 @@ const courseCatalog: CourseCatalogEntry[] = [
         isComplete: false,
         title: "Kuinka toimia epäilyttävän viestin kanssa?",
         description:
-          "Lue mitä tehdä kohdatessaan huijausviestin, ja kuinka toimia, jos huijaus on jo tapahtunut. Harjoittele viestien aitouden tarkistamista.",
+          "Lue, mitä tehdä, kun saat huijausviestin, ja miten toimia, jos huijaus on jo tapahtunut. Harjoittele viestien aitouden tarkistamista.",
         path: "/course/phishing/safe-responses",
       },
     ],
@@ -95,7 +95,7 @@ const courseCatalog: CourseCatalogEntry[] = [
         kind: "activity",
         isComplete: false,
         title: "Sijoitushuijaukset",
-        description: "Opi sijoitushuijauksista, ja pohdi sijoitustarjousta.",
+        description: "Opi sijoitushuijauksista ja pohdi sijoitustarjousta.",
         path: "/course/financial-fraud/investment-offers",
       },
     ],

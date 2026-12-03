@@ -1,3 +1,4 @@
+import TopicComplete from "../../components/TopicComplete";
 import CourseBook from "../../components/CourseBook";
 import TopicCompletionProgress from "../../components/TopicCompletionProgress";
 import Navbar from "../../components/Navbar";
@@ -27,7 +28,6 @@ import {
   passwordExamples as examples,
   isExampleCorrect,
 } from "./passwordExamples";
-import { toggleSelection } from "../../selection";
 
 function ExampleStrength({ password }: { password: string }) {
   const status = usePasswordAssessment(password);
@@ -135,8 +135,18 @@ export default function PasswordCourse({
     }
   }
 
+  const course = topicCourses.find((item) => item.id === "passwords")!;
+  if (stage === "complete" && mode === "introduction") {
+    return (
+      <TopicComplete
+        course={course}
+        topicId="introduction"
+        {...textSizeProps}
+      />
+    );
+  }
+
   if (stage === "reading") {
-    const course = topicCourses.find((item) => item.id === "passwords")!;
     const theoryProps = {
       ...textSizeProps,
       course,
@@ -190,10 +200,8 @@ export default function PasswordCourse({
               </h2>
               <p>
                 Alla on listattuna erilaisia esimerkkisalasanoja ja niiden
-                arvioitu vahvuus. Arvio perustuu johdantokappaleessa
-                esiteltyihin salasanan ominaisuuksiin. Klikkaamalla salasanaa
-                näet sen vahvuusarvion sekä kysymyksen salasanan vahvuuteen
-                liittyen.
+                arvioitu vahvuus. Klikkaamalla salasanaa näet sen vahvuusarvion
+                sekä kysymyksen salasanan vahvuuteen liittyen.
                 <br />
                 <br />
                 Jokaisessa kysymyksessä on yksi oikea vastaus. Pääset eteenpäin
@@ -228,7 +236,7 @@ export default function PasswordCourse({
                         {item.choices.map((choice, choiceIndex) => (
                           <label key={choice} className={styles.choice}>
                             <input
-                              type="checkbox"
+                              type="radio"
                               name={`example-${index}`}
                               value={choiceIndex}
                               checked={(choices[index] ?? []).includes(
@@ -237,10 +245,7 @@ export default function PasswordCourse({
                               onChange={() => {
                                 setChoices((current) => ({
                                   ...current,
-                                  [index]: toggleSelection(
-                                    current[index] ?? [],
-                                    choiceIndex,
-                                  ),
+                                  [index]: [choiceIndex],
                                 }));
                                 setCheckedAnswers((current) => {
                                   const next = { ...current };
@@ -446,7 +451,8 @@ export default function PasswordCourse({
               </h2>
               <p>
                 Tarvitset salasanaa myöhemmin. Kirjoita se muistiin, opettele se ulkoa tai kokeile
-                harjoituksen salasanojen hallintaohjelmaa.
+                harjoituksen salasanojen hallintaohjelmaa. Harjoitussalasana poistuu, kun suoritat
+                salasanakurssin viimeisen tehtävän tai suljet välilehden.
               </p>
               <fieldset className={styles.question} disabled={isSaving}>
                 <legend>Miten haluat säilyttää salasanan?</legend>
@@ -479,15 +485,14 @@ export default function PasswordCourse({
                       </p>
                       <p>
                         Tämä ei ole oikea salasanojen hallintaohjelma, vaan
-                        harjoitus siitä, miten hallintasovellukset yleensä
-                        toimivat. Hallintasovellus antaa sinun hakea salasanan
-                        myöhemmin tarvittaessa. Se säilyy tallessa, kunnes
-                        vaihdat sen.
+                        harjoitus siitä, miten hallintaohjelmat yleensä
+                        toimivat. Hallintaohjelma antaa sinun hakea salasanan
+                        myöhemmin tarvittaessa.
                       </p>
                       <div className={styles.entryName}>
                         <p id="storage-name-help">
                           Salasanojen hallinnassa salasanoille annetaan yleensä
-                          "nimi", jolla se on tunnistettavissa muiden
+                          nimi, jolla ne ovat tunnistettavissa muiden
                           salasanojen joukosta. Tällä nimellä löydät salasanasi
                           harjoituksen salasanojen hallintaohjelmasta, kun
                           tarvitset sitä myöhemmin:
@@ -576,9 +581,7 @@ export default function PasswordCourse({
           {stage === "complete" && (
             <section aria-labelledby="complete-title">
               <h2 id="complete-title" ref={heading} tabIndex={-1}>
-                {mode === "introduction"
-                  ? "Johdanto suoritettu"
-                  : "Harjoitussalasana tallennettu"}
+                Harjoitussalasana tallennettu
               </h2>
               <CompletionBadge label="Aihe suoritettu!" />
               <TopicCompletionProgress />
@@ -588,11 +591,7 @@ export default function PasswordCourse({
               <div className={styles.actions}>
                 <Link
                   className={styles.primaryLink}
-                  to={
-                    mode === "introduction"
-                      ? "/course/passwords/password-strength"
-                      : "/course/passwords/help-sanna"
-                  }
+                  to="/course/passwords/help-sanna"
                 >
                   Seuraava aihe
                 </Link>

@@ -1,0 +1,36 @@
+.main {
+  max-width: var(--reading-width);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.main h1 {
+  margin: 0 0 16px;
+  font:
+    400 clamp(2rem, 1.75rem + 1vw, 2.875rem) / 1.25 "DM Serif Display",
+    Georgia,
+    serif;
+}
+
+.next {
+  display: inline-block;
+  max-width: 100%;
+  padding: 12px 24px;
+  border: 2px solid var(--course-ink);
+  border-radius: 8px;
+  background: var(--course-ink);
+  color: white;
+  font-size: 1.125rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.next:hover {
+  background: var(--course-tint);
+  color: var(--course-ink);
+}
+
+.next:focus-visible {
+  outline: 3px solid var(--course-ink);
+  outline-offset: 4px;
+}

@@ -28,17 +28,12 @@ const sannaBestPractices = [
   },
   {
     id: "title",
-    text: "Kirjoitetaan salasanojen hallintaohjelmaan tallennettujen salasanojen nimiksi itse salasana.",
+    text: 'Kirjoitetaan salasanojen nimiksi itse salasana, esimerkiksi salasanalle "mustikka4" nimeksi "mustikka4".',
     correct: false,
   },
   {
     id: "names",
-    text: "Annetaan salasanojen hallintaohjelmaan tallennetuille salasanoille nimet, joista palvelun tunnistaa helposti.",
-    correct: true,
-  },
-  {
-    id: "manager",
-    text: "Tallennetaan eri salasanat salasanojen hallintaohjelmaan, jotta niitä ei tarvitse muistaa ulkoa.",
+    text: 'Nimetään salasanat tunnistettavasti, esimerkiksi sähköpostin salasanalle nimeksi "Sähköposti".',
     correct: true,
   },
   {

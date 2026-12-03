@@ -20,7 +20,8 @@
   color: #352d26;
 }
 html {
-  font-size: 175%;
+  --text-size: 175%;
+  font-size: var(--text-size);
   scrollbar-color: #978774 var(--page-bg);
 }
 input {
@@ -89,6 +90,30 @@ nav button.text-size-control {
 .text-size-control__value {
   color: var(--course-ink, var(--text));
   font-weight: 500;
+}
+
+@media (max-width: 40rem) {
+  html {
+    /* Start at the browser's preferred size and use smaller steps on phones. */
+    font-size: calc(100% + (var(--text-size) - 125%) / 2);
+    --page-gutter: 12px;
+    --layout-gap: 16px;
+    --panel-padding: 14px;
+  }
+
+  .nav-actions {
+    gap: 4px 12px;
+  }
+
+  nav button.text-size-control {
+    gap: 6px;
+    padding: 4px 10px;
+  }
+
+  .text-size-control__icon {
+    width: auto;
+    height: auto;
+  }
 }
 
 nav button.text-size-control:hover {

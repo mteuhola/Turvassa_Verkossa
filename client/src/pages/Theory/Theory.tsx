@@ -2,8 +2,7 @@ import CourseBook from "../../components/CourseBook";
 import Navbar from "../../components/Navbar";
 import { CharacterPortrait } from "../../components/CourseGuide";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
-import TopicCompletionProgress from "../../components/TopicCompletionProgress";
+import TopicComplete from "../../components/TopicComplete";
 import CompletionBadge from "../../components/CompletionBadge";
 import type { TextSizeProps } from "../../components/TextSizeControl";
 import type { ActivityProgressProps } from "../../progress/courseProgress";
@@ -33,9 +32,6 @@ function TheoryPages({
   const [pageIndex, setPageIndex] = useState(0);
   const pages = topic.content.sections;
   const isLastPage = pageIndex >= pages.length - 1;
-  const index = course.topics.findIndex((item) => item.path === topic.path);
-  const nextTopic = course.topics[index + 1];
-
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [topic.path, finished]);
@@ -57,30 +53,7 @@ function TheoryPages({
 
   if (finished) {
     return (
-      <div className={styles.root} data-course={course.id}>
-        <Navbar
-          {...textSizeProps}
-          backTo={course.path}
-          backLabel="Takaisin aiheisiin"
-        />
-        <CourseBook className={styles.main}>
-          <header className={styles.header}>
-            <h1 ref={heading} tabIndex={-1}>
-              {topic.title}: suoritettu
-            </h1>
-            <CompletionBadge />
-          </header>
-          <TopicCompletionProgress />
-          <div className={styles.continue}>
-            <Link to={nextTopic?.path ?? course.path}>
-              {nextTopic
-                ? `Seuraava aihe: ${nextTopic.title}`
-                : "Palaa aiheisiin"}{" "}
-              →
-            </Link>
-          </div>
-        </CourseBook>
-      </div>
+      <TopicComplete course={course} topicId={topic.id} {...textSizeProps} />
     );
   }
 
@@ -157,35 +130,10 @@ function TheoryPages({
               Sivu {pageIndex + 1} / {Math.max(1, pages.length)}
             </span>
           </div>
-          <div
-            className={styles.completion}
-            data-visible={isLastPage}
-            aria-hidden={!isLastPage}
-            inert={!isLastPage}
-          >
-            <div>
-              {!continuation && nextTopic && (
-                <p>
-                  Seuraavaksi: <strong>{nextTopic.title}</strong>
-                </p>
-              )}
-              {!continuation && (
-                <p id="completion-help" className={styles.help}>
-                  {isComplete
-                    ? "Olet jo suorittanut tämän aiheen. Voit jatkaa eteenpäin."
-                    : "Kun valitset Valmis, tämä aihe merkitään suoritetuksi."}
-                </p>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={continueCourse}
-              aria-describedby={continuation ? undefined : "completion-help"}
-            >
-              {continuation?.label ?? "Valmis"}
-              <span aria-hidden="true"> →</span>
-            </button>
-          </div>
+          <button type="button" disabled={!isLastPage} onClick={continueCourse}>
+            {continuation?.label ?? "Valmis"}
+            <span aria-hidden="true"> →</span>
+          </button>
         </footer>
       </CourseBook>
     </div>

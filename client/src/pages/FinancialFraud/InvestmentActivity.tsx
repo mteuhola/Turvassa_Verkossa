@@ -250,7 +250,9 @@ function InvestmentActivity({
                     ) : (
                       <div className={styles.imagePlaceholder}>
                         <strong>Lomakylän kuva</strong>
-                        <span>Kuva lisätään tähän myöhemmin.</span>
+                        <span>
+                          Kuva ei latautunut. Kuvassa on tekoälyllä tehty mökki.
+                        </span>
                       </div>
                     )}
                     <figcaption>

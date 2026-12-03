@@ -61,6 +61,10 @@ export default function FeedbackForm() {
         <label htmlFor="feedback-message">Palautteesi</label>
         <p id="feedback-hint" className={styles.hint}>
           Kerro, mikä toimi tai mitä voisi parantaa. Enintään 5000 merkkiä.
+          <br />
+          <strong>
+            Älä sisällytä henkilötietojasi kuten nimeä palautteeseen.
+          </strong>
         </p>
         <textarea
           id="feedback-message"

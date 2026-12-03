@@ -27,6 +27,8 @@ import AssessmentStatus from "./AssessmentStatus";
 import styles from "./PasswordCourse.module.css";
 import own from "./SannaActivity.module.css";
 
+const sannaMasterPassword = "kaneli tammi punatulkku lamppu";
+
 function getSannaLoginLine(service: SannaAccountId): string {
   const commonLine = "Mistä löydän uuden salasanani?”";
   switch (service) {
@@ -54,7 +56,7 @@ export default function SannaActivity({
   ...textSizeProps
 }: TextSizeProps & ActivityProgressProps) {
   const [stage, setStage] = useState<
-    "intro" | "plan" | "edit" | "saved" | "login" | "complete"
+    "intro" | "plan" | "unlock" | "edit" | "saved" | "login" | "complete"
   >("intro");
   const [index, setIndex] = useState(0);
   const [saved, setSaved] = useState<SannaPasswords>({});
@@ -163,7 +165,7 @@ export default function SannaActivity({
             salasanoihin liittyvissä huolissa.
           </p>
         </div>
-        {stage !== "intro" && stage !== "plan" && stage !== "complete" && (
+        {(stage === "edit" || stage === "saved" || stage === "login") && (
           <p className={styles.small}>
             Salasanat vaihdettu ja tallennettu: {count}/{sannaAccounts.length}.
           </p>
@@ -235,7 +237,7 @@ export default function SannaActivity({
                   setFeedback(
                     correct
                       ? "Sanna: Hyvä suunnitelma! Tehdään eri salasanat, tallennetaan ne tunnistettavilla nimillä ja harjoitellaan niiden käyttöä."
-                      : "Sanna: Mietitään vielä. Tarvitsen pitkät, erilaiset salasanat sekä tavan tallentaa ja löytää ne. Pieni muutos tuttuun salasanaan ei riitä, eikä itse salasana kuulu merkinnän nimeen. Voit muuttaa valintojasi ja yrittää uudelleen.",
+                      : "Sanna: Mietitään vielä. Tarvitsen jokaiseen palveluun erilaiset vahvat salasanat sekä tavan löytää ja tunnistaa ne. Itse salasana ei kuulu salasanan nimeksi, sillä tuollaisen nimen perusteella en tunnista, millä sivustolla käytän salasanaa. Voit muuttaa valintojasi ja yrittää uudelleen.",
                   );
                 }}
               >
@@ -259,7 +261,6 @@ export default function SannaActivity({
                           setPlanChoices((current) =>
                             toggleSelection(current, item.id),
                           );
-                          setFeedback("");
                         }}
                       />
                       <span>{item.text}</span>
@@ -272,9 +273,12 @@ export default function SannaActivity({
                     <button
                       className={styles.primary}
                       type="button"
-                      onClick={() => edit(0)}
+                      onClick={() => {
+                        setFeedback("");
+                        setStage("unlock");
+                      }}
                     >
-                      Auta vaihtamaan salasanat
+                      Siirry salasanan hallintaohjelmaan
                     </button>
                   ) : (
                     <button className={styles.primary} type="submit">
@@ -286,6 +290,53 @@ export default function SannaActivity({
             </section>
           )}
 
+          {stage === "unlock" && (
+            <section aria-labelledby="sanna-unlock">
+              <h2 id="sanna-unlock" ref={heading} tabIndex={-1}>
+                Avaa Sannan salasanojen hallintaohjelma
+              </h2>
+              <p>
+                ”Taisin kirjoittaa pääsalasanani tälle lapulle. Tarvitsen
+                pääsalasanaa hallintaohjelmaan pääsemisessä. Kokeilisitko,
+                aukeaako ohjelma sillä?”
+              </p>
+              <p id="sanna-note">
+                Sannan lapussa lukee: <strong>{sannaMasterPassword}</strong>
+              </p>
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (
+                    new FormData(event.currentTarget).get("masterPassword") ===
+                    sannaMasterPassword
+                  ) {
+                    edit(0);
+                  } else {
+                    setFeedback(
+                      "Hallintaohjelma ei auennut. Tarkista isot ja pienet kirjaimet sekä välilyönnit Sannan lapusta ja kokeile uudelleen.",
+                    );
+                  }
+                }}
+              >
+                <label className={styles.label} htmlFor="sanna-master">
+                  Sannan pääsalasana
+                </label>
+                <input
+                  id="sanna-master"
+                  name="masterPassword"
+                  type="password"
+                  aria-describedby="sanna-note"
+                  autoComplete="off"
+                  required
+                />
+                <p role="status">{feedback}</p>
+                <button className={styles.primary} type="submit">
+                  Avaa hallintaohjelma
+                </button>
+              </form>
+            </section>
+          )}
+
           {stage === "edit" && (
             <section aria-labelledby="sanna-edit">
               <h2 id="sanna-edit" ref={heading} tabIndex={-1}>
@@ -293,7 +344,7 @@ export default function SannaActivity({
               </h2>
               <p>
                 {index === 0
-                  ? 'Sanna: Aloitetaan sähköpostista. Avasin tähän salasanojen hallintaohjelmani. Voisitko näyttää minulle, miten salasanan voi luoda sen avulla? Voisitko myös auttaa minua keksimään salasanalle "nimen", josta tunnistan palvelun salasanojen hallintaohjelmassa myöhemmin?'
+                  ? 'Sanna: Aloitetaan sähköpostista. Voisitko näyttää minulle, miten salasanan voi luoda sen avulla? Voisitko myös auttaa minua keksimään salasanalle "nimen", josta tunnistan palvelun salasanojen hallintaohjelmassa myöhemmin?'
                   : index === 1
                     ? "Sanna: Tehdään vaatekauppaan eri salasana kuin sähköpostiin. Saisiko tämänkin talteen salasanojen hallintaohjelmaan?"
                     : "Sanna: Tehdään kirjakerhoonkin eri salasana kuin muihin. Nyt uskon jo, että salasanojen hallintaohjelma pitää sen tallessa."}

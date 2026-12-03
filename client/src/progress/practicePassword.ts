@@ -24,7 +24,7 @@ export function canSavePracticePassword({
 export function readPracticePassword(): PracticePasswordRecord | null {
   try {
     const record = JSON.parse(
-      localStorage.getItem(practicePasswordStorageKey) ?? "null",
+      sessionStorage.getItem(practicePasswordStorageKey) ?? "null",
     );
     if (
       record?.version !== 1 ||
@@ -73,7 +73,11 @@ export async function savePracticePassword(
     digest,
     ...(method === "manager" ? { managerPassword: password } : {}),
   };
-  localStorage.setItem(practicePasswordStorageKey, JSON.stringify(record));
+  sessionStorage.setItem(practicePasswordStorageKey, JSON.stringify(record));
+}
+
+export function clearPracticePassword() {
+  sessionStorage.removeItem(practicePasswordStorageKey);
 }
 
 /** The final module question can await this to check the learner's answer. */
@@ -83,13 +87,4 @@ export async function matchesPracticePassword(
   const record = readPracticePassword();
   if (!record) return false;
   return (await digestPassword(candidate, record.salt)) === record.digest;
-}
-
-/** Old example-only badges no longer satisfy the new password task. */
-export function reconcilePasswordCompletion(
-  completed: string[],
-  saved: boolean,
-): string[] {
-  const otherTopics = completed.filter((path) => path !== passwordTopicPath);
-  return saved ? [...otherTopics, passwordTopicPath] : otherTopics;
 }

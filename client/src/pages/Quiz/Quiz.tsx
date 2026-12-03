@@ -14,6 +14,7 @@ import {
   unfinishedQuizPrerequisites,
 } from "../../progress/courseProgress";
 import {
+  clearPracticePassword,
   matchesPracticePassword,
   readPracticePassword,
   passwordTopicPath,
@@ -133,6 +134,7 @@ function QuizActivity({
   function advance() {
     if (!correct) return;
     if (index === total - 1) {
+      if (course.id === "passwords") clearPracticePassword();
       setCelebrateCompletion(
         !isComplete && unfinishedQuizPrerequisites(course).length === 0,
       );
@@ -242,8 +244,7 @@ function QuizActivity({
                   </p>
                   {missingPracticePassword ? (
                     <p className={styles.feedback}>
-                      Et ole vielä tallentanut harjoitussalasanaa tässä
-                      selaimessa.{" "}
+                      Tässä välilehdessä ei ole tallennettua harjoitussalasanaa.{" "}
                       <Link to={passwordTopicPath}>
                         Siirry salasanaharjoitukseen
                       </Link>{" "}

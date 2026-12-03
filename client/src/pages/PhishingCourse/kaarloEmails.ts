@@ -121,19 +121,19 @@ export const kaarloEmails = [
   },
   {
     id: "mailbox",
-    sender: "OmaPosti",
-    address: "tiliturva@omaposti-tarkistus.fi",
+    sender: "PostiLuukku",
+    address: "tiliturva@postiluukku-tarkistus.fi",
     subject: "Sähköpostitilisi suljetaan ilman vahvistusta",
     time: "Toissapäivänä klo 11.48",
     attachment: "Tilin_turvapaivitys.exe",
     context:
-      "Kaarlo: Käytän OmaPosti-nimistä sähköpostipalvelua. En ole pyytänyt tililleni muutoksia tai tilannut turvapäivitystä, eikä tuo sähköpostiosoite ole aivan samanlainen kuin ennen.",
+      "Kaarlo: Käytän PostiLuukku-nimistä sähköpostipalvelua. En ole pyytänyt tililleni muutoksia tai tilannut turvapäivitystä, eikä tuo sähköpostiosoite ole aivan samanlainen kuin ennen.",
     paragraphs: [
       "Hei Kaarlo,",
       "Tilisi turvallisuustarkistus on kesken. Jos et vahvista tietojasi tänään, sähköpostitilisi suljetaan ja menetät pääsyn viesteihisi.",
       "Avaa liitteenä oleva turvapäivitys ja suorita sen asennus. Vastaa sen jälkeen tähän viestiin lähettämällä sähköpostisi salasana ja puhelimeesi saapuva kirjautumisen vahvistuskoodi.",
       "Näin voimme varmistaa tilisi omistajuuden ja pitää sähköpostisi käytössä.",
-      "Ystävällisin terveisin, OmaPostin tiliturvatiimi",
+      "Ystävällisin terveisin, PostiLuukun tiliturvatiimi",
     ],
     link: null,
     suspicious: true,

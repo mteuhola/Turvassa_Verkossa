@@ -190,6 +190,11 @@ function RomanceActivity({
                         onClick={() => togglePart(index)}
                       >
                         {part}
+                        {selected?.includes(index) && (
+                          <span className={styles.stamp} aria-hidden="true">
+                            Epäilyttävä
+                          </span>
+                        )}
                       </button>
                     </span>
                   ))}
@@ -200,7 +205,12 @@ function RomanceActivity({
                 className={styles.noConcern}
                 aria-pressed={selected?.length === 0}
                 onClick={() => {
-                  setSelections((previous) => ({ ...previous, [round]: [] }));
+                  setSelections((previous) => {
+                    const updated = { ...previous };
+                    if (previous[round]?.length === 0) delete updated[round];
+                    else updated[round] = [];
+                    return updated;
+                  });
                 }}
               >
                 Ei mitään erityisen epäilyttävää.

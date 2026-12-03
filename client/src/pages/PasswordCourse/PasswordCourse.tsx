@@ -27,7 +27,6 @@ import {
   passwordExamples as examples,
   isExampleCorrect,
 } from "./passwordExamples";
-import { toggleSelection } from "../../selection";
 
 function ExampleStrength({ password }: { password: string }) {
   const status = usePasswordAssessment(password);
@@ -228,7 +227,7 @@ export default function PasswordCourse({
                         {item.choices.map((choice, choiceIndex) => (
                           <label key={choice} className={styles.choice}>
                             <input
-                              type="checkbox"
+                              type="radio"
                               name={`example-${index}`}
                               value={choiceIndex}
                               checked={(choices[index] ?? []).includes(
@@ -237,10 +236,7 @@ export default function PasswordCourse({
                               onChange={() => {
                                 setChoices((current) => ({
                                   ...current,
-                                  [index]: toggleSelection(
-                                    current[index] ?? [],
-                                    choiceIndex,
-                                  ),
+                                  [index]: [choiceIndex],
                                 }));
                                 setCheckedAnswers((current) => {
                                   const next = { ...current };

@@ -15,7 +15,7 @@ export const kaarloRecoveryChoices = [
   },
   {
     id: "police",
-    text: "Tehdään rikosilmoitus poliisille.",
+    text: "Tehdään rikosilmoitus tai annetaan nettivinkki poliisille.",
     correct: true,
     explanation:
       "Poliisille ilmoittaminen voi auttaa jatkossa vastaavien rikosten jäljittämistä.",

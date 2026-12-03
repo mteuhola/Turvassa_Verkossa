@@ -36,12 +36,13 @@
 }
 .message button.part {
   display: inline-block;
-  margin: 4px 3px;
+  margin: 4px 0;
+  max-width: 100%;
   vertical-align: top;
   min-height: 0;
-  padding: 5px 2px;
+  padding: 10px 16px;
   border: 2px solid var(--course-ink);
-  border-radius: 4px;
+  border-radius: 12px;
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -58,9 +59,17 @@
 }
 .message button.part[aria-pressed="true"] {
   background: var(--surface);
-  text-decoration: underline;
-  text-underline-offset: 4px;
   outline: none;
+}
+.stamp {
+  display: inline-block;
+  margin-inline-start: 0.6em;
+  padding: 0.1em 0.55em;
+  border: 1px solid currentColor;
+  border-radius: 0.4em;
+  color: var(--course-ink);
+  font-size: 0.85em;
+  font-weight: 700;
 }
 .message button.part:focus-visible {
   outline: 3px solid var(--course-ink);

@@ -107,10 +107,7 @@
   stroke-linejoin: round;
 }
 .continue button[aria-disabled="true"] {
-  background: transparent;
-  border-color: var(--border);
-  color: var(--text-muted);
-  cursor: default;
+  visibility: hidden;
 }
 .completion {
   visibility: hidden;

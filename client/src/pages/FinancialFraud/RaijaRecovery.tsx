@@ -261,9 +261,14 @@ export default function RaijaRecovery({ onFinish }: { onFinish: () => void }) {
               </button>
             ))}
           </div>
-          <p className={styles.feedback} role="status" aria-atomic="true">
-            {answer?.feedback}
-          </p>
+          <div role="status" aria-atomic="true">
+            <p className={styles.feedback}>{answer?.feedback}</p>
+            {answer && !answer.helpful && (
+              <p>
+                <strong>Yritä uudelleen.</strong> Valitse toinen vastaus.
+              </p>
+            )}
+          </div>
           {answer?.helpful && (
             <>
               {step === "boundary" && (

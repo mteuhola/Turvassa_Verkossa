@@ -64,7 +64,7 @@ export default function SafeActionSequence({
       <h2 ref={heading} tabIndex={-1}>
         Viesti {index + 1}/{safeResponseScenarios.length}
       </h2>
-      <p>Lue viesti ja vastaa kahteen kysymykseen yksi kerrallaan.</p>
+      <p>Lue viesti ja vastaa kysymyksiin.</p>
       <article
         className={styles.practiceMessage}
         aria-labelledby="practice-subject"

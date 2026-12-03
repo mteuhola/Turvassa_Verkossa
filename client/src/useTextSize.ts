@@ -15,7 +15,7 @@ export function useTextSize() {
   const [textSize, setTextSize] = useState(readTextSize);
 
   useLayoutEffect(() => {
-    document.documentElement.style.fontSize = `${textSize}%`;
+    document.documentElement.style.setProperty("--text-size", `${textSize}%`);
     try {
       localStorage.setItem(storageKey, textSize);
     } catch {

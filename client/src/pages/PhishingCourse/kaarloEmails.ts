@@ -83,7 +83,7 @@ export const kaarloEmails = [
     paragraphs: [
       "Hei Kaarlo,",
       "Päivitämme asiakkaidemme toimitustietoja. Jotta tilauksesi voidaan toimittaa ajallaan, vahvista asiakastilisi tämän päivän aikana.",
-      "Kirjaudu alla olevasta linkistä ja vahvista maksukorttisi tiedot. Vahvistuksen yhteydessä tehdään 0,00 euron katevaraus. Jos vahvistus jää tekemättä, toimituksesi keskeytyy.",
+      "Kirjaudu alla olevasta linkistä ja vahvista maksukorttisi tiedot. Vahvistuksen yhteydessä tililtäsi varataan 0,00 euroa. Jos vahvistus jää tekemättä, toimituksesi keskeytyy.",
       "Ystävällisin terveisin, Lukutoukka OY:n asiakaspalvelu",
     ],
     link: {
@@ -92,7 +92,7 @@ export const kaarloEmails = [
     },
     suspicious: true,
     explanation:
-      "Tämäkin viesti on epäilyttävä, vaikka kieli on sujuvaa, Kaarlo odottaa tilausta, ja viestin lähettäjä on kirjoittanut Kaarlon nimen. Lähettäjän ja linkin kohteen verkkotunnus on lukut0ukka-kauppa.fi, ei kaupan lukutoukka.fi. Korttitietojen pyytäminen ja toimituksen keskeyttämisellä painostaminen ovat lisäsyitä tarkistaa asia kaupan tutun sivuston kautta.",
+      "Tämäkin viesti on epäilyttävä, vaikka kieli on sujuvaa, Kaarlo odottaa tilausta, ja viestin lähettäjä on kirjoittanut Kaarlon nimen. Lähettäjän ja linkin kohteessa lukee lukut0ukka-kauppa.fi eikä kaupan lukutoukka.fi. Korttitietojen pyytäminen ja toimituksen keskeyttämisellä painostaminen ovat lisäsyitä tarkistaa asia kaupan tutun sivuston kautta.",
     response:
       "Kaarlo: Melkein uskoin jo, sillä viestin lähettäjä tuntui tietävän nimeni. Tarkistan tilaukseni avaamalla itse tuntemani kaupan sivuston.",
   },
@@ -138,7 +138,7 @@ export const kaarloEmails = [
     link: null,
     suspicious: true,
     explanation:
-      "Tilin sulkemisella uhkaaminen painostaa toimimaan kiireessä. Lähettäjän verkkotunnus eroaa palvelun osoitteesta, ja Kaarlokin on sitä mieltä, ettei osoite ole tuttu. Viestissä pyydetään salasanaa ja vahvistuskoodia, joiden lähettäminen ei ole turvallista. Viesti lisäksi sisältää asennettavan liitteen, jota Kaarlo ei ole odottanut.",
+      "Tilin sulkemisella uhkaaminen painostaa toimimaan kiireessä. Viestissä pyydetään salasanaa ja vahvistuskoodia, joiden lähettäminen ei ole turvallista. Viesti lisäksi sisältää asennettavan liitteen, jota Kaarlo ei ole odottanut.",
     response:
       "Kaarlo: Jopa minä ehdin hieman epäilä tämän viestin aitoutta. En avaa liitettä enkä lähetä tunnuksiani. Jos olisinkin antanut salasanani, voisin varmaankin pyytää joltakin läheiseltä apua salasanani vaihtamiseen.",
   },

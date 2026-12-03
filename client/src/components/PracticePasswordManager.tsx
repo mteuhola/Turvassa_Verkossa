@@ -17,7 +17,8 @@ export default function PracticePasswordManager({
       <p>
         Tämä on harjoitus, ei oikea salasanojen hallintaohjelma. Tänne
         tallennettua salasanaa ei saa käyttää missään oikeassa palvelussa. Se
-        säilyy tässä selaimessa luettavassa muodossa, kunnes vaihdat sen.
+        säilyy välilehdessä luettavassa muodossa, kunnes suoritat salasanakurssin 
+        viimeisen tehtävän tai suljet välilehden.
       </p>
       {password ? (
         <>

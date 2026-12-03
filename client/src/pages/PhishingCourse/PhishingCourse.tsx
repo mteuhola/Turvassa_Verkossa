@@ -1,10 +1,10 @@
 import CourseBook from "../../components/CourseBook";
-import TopicCompletionProgress from "../../components/TopicCompletionProgress";
+import TopicComplete from "../../components/TopicComplete";
+import { topicCourses } from "../TopicSelection/topicCourses";
 import Navbar from "../../components/Navbar";
 import CompletionBadge from "../../components/CompletionBadge";
 import type { ActivityProgressProps } from "../../progress/courseProgress";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import type { TextSizeProps } from "../../components/TextSizeControl";
 import { clues, emailParts } from "./phishingEmail";
 import styles from "./PhishingCourse.module.css";
@@ -17,6 +17,7 @@ export default function PhishingCourse({
   ...textSizeProps
 }: TextSizeProps & ActivityProgressProps & { onReturnTheory?: () => void }) {
   const [found, setFound] = useState<string[]>([]);
+  const [visibleDestination, setVisibleDestination] = useState<string | null>(null);
   const [activeClue, setActiveClue] = useState<{
     part: (typeof emailParts)[number];
     anchor: HTMLElement;
@@ -63,13 +64,20 @@ export default function PhishingCourse({
           {linkText ? (
             <>
               {prompt}
-              <span
-                role="link"
-                aria-disabled="true"
-                title={destination}
-                className={styles.emailLink}
-              >
+              <span title={destination} className={styles.emailLink}>
                 {linkText}
+              </span>
+              <button
+                type="button"
+                className={styles.inspectDestination}
+                aria-expanded={visibleDestination === id}
+                aria-controls={`destination-${id}`}
+                onClick={() => setVisibleDestination(visibleDestination === id ? null : id)}
+              >
+                {visibleDestination === id ? "Piilota kohdeosoite" : "Näytä kohdeosoite"}
+              </button>
+              <span id={`destination-${id}`} hidden={visibleDestination !== id}>
+                Kohdeosoite: {destination}
               </span>
             </>
           ) : (
@@ -81,38 +89,8 @@ export default function PhishingCourse({
   }
 
   if (complete) {
-    return (
-      <div className={styles.root} data-course="phishing">
-        <Navbar
-          {...textSizeProps}
-          backTo="/course/phishing"
-          backLabel="Takaisin aiheisiin"
-        />
-        <CourseBook className={`${styles.main} ${styles.introductionComplete}`}>
-          <header>
-            <h1>Johdanto</h1>
-          </header>
-          <section
-            className={styles.completionContent}
-            aria-labelledby="complete-title"
-          >
-            <h2 id="complete-title" ref={heading} tabIndex={-1}>
-              Johdanto suoritettu
-            </h2>
-            <CompletionBadge label="Aihe suoritettu!" />
-            <TopicCompletionProgress />
-            <div className={styles.actions}>
-              <Link
-                className={`${styles.action} ${styles.primaryAction}`}
-                to="/course/phishing/safe-responses"
-              >
-                Seuraava aihe
-              </Link>
-            </div>
-          </section>
-        </CourseBook>
-      </div>
-    );
+    const course = topicCourses.find((item) => item.id === "phishing")!;
+    return <TopicComplete course={course} topicId="introduction" {...textSizeProps} />;
   }
 
   return (

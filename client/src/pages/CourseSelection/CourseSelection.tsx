@@ -58,7 +58,7 @@ export default function CourseSelection({
           </div>
           <p>
             Täällä voit harjoitella turvallista verkon käyttöä. Voit edetä omaan
-            tahtiisi.
+            tahtiisi. Muistathan sulkea välilehden lopettaessasi.
           </p>
         </header>
         <section aria-labelledby="courses-title">
@@ -120,19 +120,25 @@ export default function CourseSelection({
           <p id="about-site-description">
             Tämä sivusto on osa tietotekniikan diplomityötä, jossa arvioidaan
             pelillisen oppimisympäristön vaikutusta tietoturvataitojen
-            oppimiseen. Sivusto on toteutettu yhteistyössä SeniorSurfin kanssa
-            laatimalla opetusmateriaalista tiettyyn aiheeseen keskittyviä
-            kursseja.
+            oppimiseen. 
             <br />
             <br />
-            Sivusto ei kysy henkilökohtaisia tietojasi, eikä tänne tarvitse
-            luoda käyttäjää edetäkseen tehtävissä. Sivuston on tarkoitus tarjota
+            Sivuston on tarkoitus tarjota
             käyttäjilleen hyödyllistä ja opettavaa sisältöä, joten palautteen
             antaminen on arvostettua! Palautetta on mahdollista antaa päävalikon
             alareunasta <strong>Anna palautetta</strong> -painikkeen kautta.
             <br />
             <br />
+            Sivusto ei kysy henkilökohtaisia tietojasi, eikä tänne tarvitse (tai ole edes mahdollista)
+            luoda käyttäjää edetäkseen tehtävissä. 
+            <br />
+            <br />
             Mukavia oppimishetkiä sivuston parissa!
+            <br />
+            <br />
+            Terveisin <strong>Markus Teuhola</strong>, sivuston ylläpitäjä
+            <br />
+            Sähköposti: markus.teuhola@gmail.com
           </p>
         </div>
         <footer className={styles.aboutFooter}>

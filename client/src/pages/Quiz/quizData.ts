@@ -71,12 +71,12 @@ export const courseQuizzes: Record<string, CourseQuiz> = {
           },
           {
             id: "fourth",
-            text: "Otan monivaiheisen tunnistautumisen käyttöön.",
+            text: "Otan kaksivaiheisen tunnistautumisen käyttöön.",
           },
         ],
         correctOptionIds: ["first", "third", "fourth"],
         explanation:
-          "Pituus ja arvaamattomuus auttavat. Salasanojen hallintaohjelma helpottaa erilaisten salasanojen käyttöä, ja monivaiheinen tunnistautuminen tuo lisäsuojaa. Ennustettava toisto ei yksin tee salasanasta vahvaa.",
+          "Pituus ja arvaamattomuus auttavat. Salasanojen hallintaohjelma helpottaa erilaisten salasanojen käyttöä, ja kaksivaiheinen tunnistautuminen tuo lisäsuojaa. Ennustettava toisto ei yksin tee salasanasta vahvaa.",
       },
       {
         id: "unique",
@@ -108,7 +108,7 @@ export const courseQuizzes: Record<string, CourseQuiz> = {
         id: "strong",
         type: "single",
         prompt:
-          "Totta vai tarua: Verkkoselainten salasanojen hallintaohjelmat ovat turvallisempia kuin erilliset salasanojen hallintaohjelmat.",
+          "Totta vai tarua: Jos tallennat salasanan yhteen verkkoselaimeen, voit käyttää sitä heti myös muissa selaimissa.",
         options: [
           {
             id: "true",
@@ -121,7 +121,7 @@ export const courseQuizzes: Record<string, CourseQuiz> = {
         ],
         correctOptionIds: ["false"],
         explanation:
-          "Selainten salasanojen hallintaohjelmien käyttö on kätevää, mutta se ei ole yhtä turvallista kuin erillisten salasanojen hallintaohjelmien käyttäminen: selaimen salasanoihin pääsee helpommin käsiksi, ja selaimeen tallennetut salasanat voivat olla alttiita haittaohjelmille ja selaimen haavoittuvuuksille.",
+          "Verkkoselaimeen tallennetut salasanat eivät yleensä siirry itsestään muihin selaimiin. Jos esimerkiksi tallennat salasanan Microsoft Edgeen, se ei ole suoraan käytettävissä Google Chromessa.",
       },
       {
         id: "recall",
@@ -222,7 +222,7 @@ export const courseQuizzes: Record<string, CourseQuiz> = {
           },
           {
             id: "third",
-            text: "Neuvo ystävääsi tekemään rikosilmoitus.",
+            text: "Neuvo ystävääsi tekemään rikosilmoitus tai nettivinkki poliisille.",
           },
           {
             id: "fourth",
@@ -253,7 +253,7 @@ export const courseQuizzes: Record<string, CourseQuiz> = {
           },
           {
             id: "second",
-            text: "Selvittääkseen, kuinka paljon vastaanottaja tietää sijoittamisesta ja osoittaakseen ollakseen oikeasti vaikuttunut.",
+            text: "Selvittääkseen, kuinka paljon vastaanottaja tietää sijoittamisesta ja osoittaakseen olevansa oikeasti vaikuttunut.",
           },
           {
             id: "third",

@@ -1,3 +1,4 @@
+import TopicComplete from "../../components/TopicComplete";
 import CourseBook from "../../components/CourseBook";
 import TopicCompletionProgress from "../../components/TopicCompletionProgress";
 import Navbar from "../../components/Navbar";
@@ -134,8 +135,12 @@ export default function PasswordCourse({
     }
   }
 
+  const course = topicCourses.find((item) => item.id === "passwords")!;
+  if (stage === "complete" && mode === "introduction") {
+    return <TopicComplete course={course} topicId="introduction" {...textSizeProps} />;
+  }
+
   if (stage === "reading") {
-    const course = topicCourses.find((item) => item.id === "passwords")!;
     const theoryProps = {
       ...textSizeProps,
       course,
@@ -189,8 +194,7 @@ export default function PasswordCourse({
               </h2>
               <p>
                 Alla on listattuna erilaisia esimerkkisalasanoja ja niiden
-                arvioitu vahvuus. Arvio perustuu johdantokappaleessa
-                esiteltyihin salasanan ominaisuuksiin. Klikkaamalla salasanaa
+                arvioitu vahvuus. Klikkaamalla salasanaa
                 näet sen vahvuusarvion sekä kysymyksen salasanan vahvuuteen
                 liittyen.
                 <br />
@@ -442,7 +446,9 @@ export default function PasswordCourse({
               </h2>
               <p>
                 Tarvitset salasanaa myöhemmin. Kirjoita se muistiin tai kokeile
-                harjoituksen salasanojen hallintaohjelmaa.
+                harjoituksen salasanojen hallintaohjelmaa. Jatka tietovisaan
+                samassa välilehdessä. Harjoitussalasana poistuu, kun suoritat
+                salasanojen tietovisan tai suljet välilehden.
               </p>
               <fieldset className={styles.question} disabled={isSaving}>
                 <legend>Miten haluat säilyttää salasanan?</legend>
@@ -475,15 +481,14 @@ export default function PasswordCourse({
                       </p>
                       <p>
                         Tämä ei ole oikea salasanojen hallintaohjelma, vaan
-                        harjoitus siitä, miten hallintasovellukset yleensä
-                        toimivat. Hallintasovellus antaa sinun hakea salasanan
-                        myöhemmin tarvittaessa. Se säilyy tallessa, kunnes
-                        vaihdat sen.
+                        harjoitus siitä, miten hallintaohjelmat yleensä
+                        toimivat. Hallintaohjelma antaa sinun hakea salasanan
+                        myöhemmin tarvittaessa.
                       </p>
                       <div className={styles.entryName}>
                         <p id="storage-name-help">
                           Salasanojen hallinnassa salasanoille annetaan yleensä
-                          "nimi", jolla se on tunnistettavissa muiden
+                          nimi, jolla ne ovat tunnistettavissa muiden
                           salasanojen joukosta. Tällä nimellä löydät salasanasi
                           harjoituksen salasanojen hallintaohjelmasta, kun
                           tarvitset sitä myöhemmin:
@@ -572,9 +577,7 @@ export default function PasswordCourse({
           {stage === "complete" && (
             <section aria-labelledby="complete-title">
               <h2 id="complete-title" ref={heading} tabIndex={-1}>
-                {mode === "introduction"
-                  ? "Johdanto suoritettu"
-                  : "Harjoitussalasana tallennettu"}
+                Harjoitussalasana tallennettu
               </h2>
               <CompletionBadge label="Aihe suoritettu!" />
               <TopicCompletionProgress />
@@ -584,11 +587,7 @@ export default function PasswordCourse({
               <div className={styles.actions}>
                 <Link
                   className={styles.primaryLink}
-                  to={
-                    mode === "introduction"
-                      ? "/course/passwords/password-strength"
-                      : "/course/passwords/help-sanna"
-                  }
+                  to="/course/passwords/help-sanna"
                 >
                   Seuraava aihe
                 </Link>

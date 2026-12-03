@@ -1,35 +1,5 @@
-export type PracticeDecision = "report" | "pay" | "wait" | "new-number";
-
-export const practiceLibraryLoans = [
-  { id: "garden", title: "Satokauden ihmeet", due: "Kahden viikon kuluttua" },
-  {
-    id: "english",
-    title: "English for Beginners",
-    due: "Viikon kuluttua",
-  },
-  {
-    id: "recipes",
-    title: "Kotikokin unelmia",
-    due: "Kahden viikon kuluttua",
-  },
-] as const;
-
-export const overduePracticeLoan = {
-  id: "birds",
-  title: "Linnut ja Metsäretket",
-  due: "Kolme päivää sitten",
-  status: "Myöhässä",
-  fee: "2,00 €",
-} as const;
-
 export const safeResponseScenarios = [
   {
-    id: "library",
-    bookId: "english",
-    title: "Kirjanmerkkien hyödyntäminen",
-    goal: "Tässä esimerkissä sinulla on kirjoja lainassa, ja kirjaston nimellä on tullut maksumuistutus. Selvitä, onko kirjaston nimissä tullut viesti aiheellinen.",
-    context:
-      "Kuvitellaan, että olet käyttänyt harjoitusselaimen Oma kirjasto -kirjanmerkkiä aiemminkin lainojesi tarkistamiseen. Keltainen laatikko kertoo ensimmäisessä osassa ohjeet tehtävän suorittamiseen.",
     sender: "Oma kirjasto",
     address: "lainat@kirjaston-asiointi.fi",
     subject: "Muistutus avoimesta kirjastomaksusta",
@@ -41,34 +11,47 @@ export const safeResponseScenarios = [
       "Ystävällisin terveisin, kirjaston asiakaspalvelu",
     ],
     link: "Maksa",
-    destination: "https://omituinen-osoite.netlify.app/",
-    claim:
-      "Sähköposti: English for Beginners on myöhässä ja maksettavaa on 4,80 €.",
-    evidence:
-      "Oma kirjasto: English for Beginners -kirjan eräpäivään on viikko. Kirjan maksuja on 0,00 €.",
-    question: "Miten toimit näiden tietojen perusteella?",
-    choices: [
+    questions: [
       {
-        id: "pay",
-        label:
-          "Maksan, sillä viestissä mainitaan oikea kirja, ja summa on pieni.",
+        prompt: "Saat kirjaston nimissä maksumuistutuksen. Mitä teet ensin?",
+        choices: [
+          {
+            label: "Maksan laskun viestin linkistä.",
+            feedback: "Pienikin maksu kannattaa tarkistaa ennen maksamista.",
+            correct: false,
+          },
+          {
+            label:
+              "Tarkistan maksun kirjaston omilta verkkosivuilta tai käyn kirjastossa.",
+            feedback:
+              "Oikein. Kirjastosta saat tiedon siitä, onko sinulla maksettavaa.",
+            correct: true,
+          },
+        ],
       },
       {
-        id: "report",
-        label:
-          "Ilmoitan viestin tietojenkalasteluksi: maksupyyntö on ristiriidassa lainan tietojen kanssa.",
+        prompt:
+          "Kirjaston verkkosivujen ja kirjaston työntekijän mukaan laina on ajallaan eikä maksua ole. Mitä teet viestille?",
+        choices: [
+          {
+            label: "Merkitsen viestin roskapostiksi.",
+            feedback:
+              "Oikein. Kirjasto vahvisti, ettei maksupyyntö ole aito.",
+            correct: true,
+          },
+          {
+            label: "Maksan laskun varmuuden vuoksi.",
+            feedback:
+              "Tarkistit asian kirjastosta. Sinulla ei ole maksettavaa tästä lainasta.",
+            correct: false,
+          },
+        ],
       },
-      { id: "wait", label: "En maksa nyt, vaan jätän asian odottamaan." },
     ],
   },
   {
-    id: "friend",
-    title: "Yhteystietojen hyödyntäminen",
-    goal: "Tässä esimerkissä ystäväsi Leenan nimellä on tullut pyyntö. Selvitä, miten sinun kannattaa toimia.",
-    context:
-      "Kuvitellaan, että sinulla on tallennettuna ennestään tuttu Leenan numero, joka löytyy sivun alareunasta.",
-    sender: "Leena",
-    address: "leena@hirvonen.fi",
+    sender: "Leena Hirvonen",
+    address: "leena@hirvonen44.fi",
     subject: "Voisitko auttaa laskun kanssa?",
     time: "Tänään klo 11.02",
     paragraphs: [
@@ -77,35 +60,50 @@ export const safeResponseScenarios = [
       "Minulla on uusi numero. Soita tähän, niin annan laskun tiedot.",
       "Terveisin, Leena",
     ],
-    link: "Soita viestissä annettuun uuteen numeroon",
-    claim:
-      "Sähköposti: Leena pyytää maksamaan laskun ja käyttämään uutta numeroa.",
-    evidence:
-      "Puhelu Leenan ennestään tuttuun numeroon: ei vastausta. Pyynnön aitous ei ole vielä selvillä.",
-    question: "Mitä voit päätellä ja tehdä nyt?",
-    choices: [
+    questions: [
       {
-        id: "report",
-        label: "Viesti on varmasti huijaus, koska Leena ei vastannut.",
+        prompt: "Leena pyytää sinua soittamaan uuteen numeroon. Mitä teet?",
+        choices: [
+          {
+            label: "Soitan Leenan tuttuun numeroon.",
+            feedback:
+              "Oikein. Voit kysyä Leenalta tutusta numerosta, lähettikö hän pyynnön.",
+            correct: true,
+          },
+          {
+            label: "Soitan viestissä annettuun uuteen numeroon.",
+            feedback:
+              "Viestissä annetussa numerossa voi vastata joku muu kuin Leena.",
+            correct: false,
+          },
+        ],
       },
       {
-        id: "wait",
-        label:
-          "En vielä tiedä, lähettikö Leena pyynnön. Odotan varmistusta enkä maksa laskua.",
-      },
-      {
-        id: "new-number",
-        label: "Soitan viestin uuteen numeroon varmistaakseni asian.",
+        prompt: "Leena ei vastaa tutusta numerostaan. Mitä teet nyt?",
+        choices: [
+          {
+            label:
+              "Odotan, kunnes tavoitan Leenan ja voin kysyä häneltä laskusta.",
+            feedback:
+              "Oikein. Lasku voi odottaa, kunnes saat tietää, pyysikö Leena oikeasti apuasi.",
+            correct: true,
+          },
+          {
+            label: "Maksan laskun Leenan puolesta.",
+            feedback: "Et vielä tiedä, kuka maksua pyysi.",
+            correct: false,
+          },
+          {
+            label: "Merkitsen viestin roskapostiksi.",
+            feedback:
+              "Leena voi olla varattu. Vastaamaton puhelu ei vielä kerro, kuka viestin lähetti.",
+            correct: false,
+          },
+        ],
       },
     ],
   },
   {
-    id: "library-real",
-    bookId: overduePracticeLoan.id,
-    title: "Kirjanmerkkien hyödyntäminen 2",
-    goal: "Kuvitellaan, että saat kirjastosta uuden maksumuistutuksen. Selvitä, onko maksu aiheellinen samalla lailla kuin ensimmäisessä osassa.",
-    context:
-      "Tässä esimerkissä sinulla on lainassa kirja Linnut ja Metsäretket.",
     sender: "Oma kirjasto",
     address: "lainat@kirjaston-asiointi.fi",
     subject: "Muistutus myöhässä olevasta lainasta",
@@ -116,67 +114,46 @@ export const safeResponseScenarios = [
       "Voit tarkistaa lainasi ja maksusi kirjaston verkkopalvelussa.",
       "Ystävällisin terveisin, kirjaston asiakaspalvelu",
     ],
-    claim:
-      "Sähköposti: Linnut ja Metsäretket on myöhässä ja maksettavaa on 2,00 €.",
-    evidence:
-      "Oma kirjasto: Linnut ja Metsäretket -kirjan eräpäivä oli kolme päivää sitten. Kirja on myöhässä ja sen maksuja on 2,00 €.",
-    question: "Miten toimit näiden tietojen perusteella?",
-    choices: [
+    questions: [
       {
-        id: "report",
-        label:
-          "Ilmoitan viestin tietojenkalasteluksi, koska siinä pyydetään maksua.",
+        prompt:
+          "Saat kirjaston nimissä muistutuksen myöhästyneestä lainasta. Mitä teet ensin?",
+        choices: [
+          {
+            label:
+              "Tarkistan lainan tilanteen kirjastossa tai kirjaston omilla verkkosivuilla.",
+            feedback:
+              "Oikein. Kirjaston lainatiedoista näet eräpäivän ja mahdollisen maksun.",
+            correct: true,
+          },
+          {
+            label:
+              "Merkitsen viestin heti roskapostiksi, koska kaikki maksumuistutukset ovat huijauksia.",
+            feedback:
+              "Kirjasto voi lähettää muistutuksen myös oikeasta maksusta.",
+            correct: false,
+          },
+        ],
       },
       {
-        id: "pay",
-        label:
-          "Maksan 2,00 € tutun kirjastopalvelun kautta, sillä lainan tiedot vahvistavat maksun aiheelliseksi. Jos silti epäilen, voin ottaa yhteyttä kirjastoon ennen maksamista.",
-      },
-      {
-        id: "wait",
-        label:
-          "Jätän maksun huomiotta, vaikka se näkyy myös kirjastopalvelussa.",
+        prompt:
+          "Kirjasto vahvistaa, että kirja on myöhässä ja maksu on kaksi euroa. Miten toimit?",
+        choices: [
+          {
+            label:
+              "Maksan kirjastossa tai kirjaston neuvomassa maksupalvelussa.",
+            feedback:
+              "Oikein. Olet tarkistanut maksun kirjastosta ja voit maksaa sen kirjaston ohjeiden mukaan.",
+            correct: true,
+          },
+          {
+            label: "Jätän maksun hoitamatta, koska viesti epäilyttää edelleen.",
+            feedback:
+              "Jos jokin vielä mietityttää, pyydä kirjaston työntekijältä apua maksamiseen. Kirjasto on vahvistanut maksun oikeaksi.",
+            correct: false,
+          },
+        ],
       },
     ],
   },
 ] as const;
-
-export function assessPracticeDecision(
-  scenario: number,
-  verified: boolean,
-  decision: PracticeDecision,
-) {
-  if (!verified)
-    return {
-      correct: false,
-      feedback:
-        "Sinulla on vielä vain viestin lähettäjän kertomat tiedot. Hanki vertailutietoa ennestään tutun palvelun tai yhteystiedon kautta.",
-    };
-  if (
-    (scenario === 0 && decision === "report") ||
-    (scenario === 1 && decision === "wait") ||
-    (scenario === 2 && decision === "pay")
-  )
-    return { correct: true, feedback: "" };
-  if (scenario === 0)
-    return {
-      correct: false,
-      feedback:
-        decision === "wait"
-          ? "Maksamatta jättäminen on varovainen ratkaisu. Sinulla on nyt myös tietoa maksupyynnön arvioimiseen: vertaa viestiä kirjaston lainatietoihin."
-          : "Oikea kirjan nimi ei vahvista maksupyyntöä. Vertaa viestin summaa ja eräpäivää kirjaston tietoihin.",
-    };
-  if (scenario === 2)
-    return {
-      correct: false,
-      feedback:
-        "Tutusta kirjastopalvelusta löytyvät sama kirja, myöhästynyt laina ja 2,00 € maksu. Maksupyyntö ei yksin tarkoita huijausta. Voit hoitaa aiheellisen maksun tutun palvelun kautta.",
-    };
-  return {
-    correct: false,
-    feedback:
-      decision === "report"
-        ? "Leena voi olla varattu. Vastaamaton puhelu ei vielä kerro, kuka viestin lähetti."
-        : "Viestin lähettäjä on antanut uuden numeron. Se ei ole riippumaton tapa varmistaa lähettäjää. Voit odottaa yhteyttä ennestään tutusta numerosta.",
-  };
-}

@@ -106,46 +106,14 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.continue button[aria-disabled="true"] {
+.continue button[aria-disabled="true"],
+.continue > button:disabled {
   visibility: hidden;
-}
-.completion {
-  visibility: hidden;
-  display: contents;
-}
-.completion[data-visible="true"] {
-  visibility: visible;
-}
-.completion > div {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  min-width: 0;
-}
-.completion > div:empty {
-  display: none;
-}
-.completion > button {
-  grid-column: 2;
-  grid-row: 1;
 }
 @media (max-width: 600px) {
   .continue {
     grid-template-columns: minmax(0, 1fr);
   }
-  .completion > button {
-    grid-column: 1;
-    grid-row: 2;
-  }
-  .completion > div {
-    grid-row: 3;
-  }
-}
-.continue p {
-  margin: 0 0 8px;
-}
-.help {
-  color: var(--text-muted);
-  font-size: 1rem;
 }
 .continue button {
   max-width: 100%;

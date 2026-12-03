@@ -64,7 +64,7 @@
   outline-offset: 3px;
 }
 .aboutDialog {
-  width: min(36rem, calc(100% - 32px));
+  width: min(56rem, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   padding: 0;
   border: 1px solid var(--border);
@@ -214,15 +214,19 @@
 }
 @media (max-width: 30rem) {
   .main {
-    padding-top: 32px;
+    padding-top: 20px;
   }
   .hero {
-    margin-bottom: 32px;
+    margin-bottom: 20px;
   }
   .course {
-    grid-template-columns: 56px minmax(0, 1fr);
-    padding: 20px 16px;
-    gap: 12px 16px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding: 14px;
+    gap: 8px 12px;
+  }
+  .courseIcon svg {
+    width: 36px;
+    height: 36px;
   }
   .course > :first-child {
     align-self: start;

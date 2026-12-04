@@ -318,30 +318,36 @@ export default function PasswordCourse({
               <h2 id="practice-title" ref={heading} tabIndex={-1}>
                 Keksi oma harjoitussalasana
               </h2>
-              <p id="privacy" className={styles.privacy}>
-                Tässä näkymässä voit kokeilla erilaisten salasanojen vahvuutta
-                sekä nähdä ehdotuksia salasanojen vahvistamiseen. Voit kokeilla
-                esimerkiksi:
-                <li>Lyhyitä sanoja, kuten "kissa"</li>
-                <li>Isoja ja pieniä kirjaimia</li>
-                <li>Numeroiden lisäämistä</li>
-                <li>Lisätä erikoismerkkejä kuten "!" tai "#"</li>
-                <li>
-                  Monia toisiinsa liittymättömiä lyhyitä sanoja eroteltuna
-                  merkeillä, kuten "kissa-kahvi_radio!sohva"
-                </li>
-                <br />
-                Arvioitu murtamisaika kertoo, kuinka kauan salasanan arvaaminen
-                kestäisi, jos salasana päätyisi vääriin käsiin tietomurrossa.
-                <br />
-                <br />
-                Kun olet kokeillut erilaisia salasanoja, keksi salasana tätä
-                kurssia varten.
-                <strong>
-                  Huom: Älä kuitenkaan valitse tähän tehtävään olemassaolevaa
-                  salasanaasi!
-                </strong>
-              </p>
+              <div id="privacy" className={styles.privacy}>
+                <p>
+                  Tässä näkymässä voit kokeilla erilaisten salasanojen vahvuutta
+                  sekä nähdä ehdotuksia salasanojen vahvistamiseen. Voit
+                  kokeilla esimerkiksi:
+                </p>
+                <ul>
+                  <li>Lyhyitä sanoja, kuten "kissa"</li>
+                  <li>Isoja ja pieniä kirjaimia</li>
+                  <li>Numeroiden lisäämistä</li>
+                  <li>Lisätä erikoismerkkejä kuten "!" tai "#"</li>
+                  <li>
+                    Monia toisiinsa liittymättömiä lyhyitä sanoja eroteltuna
+                    merkeillä, kuten "kissa-kahvi_radio!sohva"
+                  </li>
+                </ul>
+                <p>
+                  Arvioitu murtamisaika kertoo, kuinka kauan salasanan
+                  arvaaminen kestäisi, jos salasana päätyisi vääriin käsiin
+                  tietomurrossa.
+                </p>
+                <p>
+                  Kun olet kokeillut erilaisia salasanoja, keksi salasana tätä
+                  kurssia varten.
+                  <strong>
+                    Huom: Älä kuitenkaan valitse tähän tehtävään olemassaolevaa
+                    salasanaasi!
+                  </strong>
+                </p>
+              </div>
               <label className={styles.label} htmlFor="practice-password">
                 Harjoitussalasana
               </label>
@@ -450,9 +456,10 @@ export default function PasswordCourse({
                 Säilytä harjoitussalasanasi
               </h2>
               <p>
-                Tarvitset salasanaa myöhemmin. Kirjoita se muistiin, opettele se ulkoa tai kokeile
-                harjoituksen salasanojen hallintaohjelmaa. Harjoitussalasana poistuu, kun suoritat
-                salasanakurssin viimeisen tehtävän tai suljet välilehden.
+                Tarvitset salasanaa myöhemmin. Kirjoita se muistiin, opettele se
+                ulkoa tai kokeile harjoituksen salasanojen hallintaohjelmaa.
+                Harjoitussalasana poistuu, kun suoritat salasanakurssin
+                viimeisen tehtävän tai suljet välilehden.
               </p>
               <fieldset className={styles.question} disabled={isSaving}>
                 <legend>Miten haluat säilyttää salasanan?</legend>
@@ -490,20 +497,16 @@ export default function PasswordCourse({
                         myöhemmin tarvittaessa.
                       </p>
                       <div className={styles.entryName}>
-                        <p id="storage-name-help">
+                        <p>
                           Salasanojen hallinnassa salasanoille annetaan yleensä
                           nimi, jolla ne ovat tunnistettavissa muiden
                           salasanojen joukosta. Tällä nimellä löydät salasanasi
                           harjoituksen salasanojen hallintaohjelmasta, kun
-                          tarvitset sitä myöhemmin:
+                          tarvitset sitä myöhemmin.
                         </p>
-                        <input
-                          id="storage-name"
-                          type="text"
-                          value="Harjoitus"
-                          readOnly
-                          aria-describedby="storage-name-help"
-                        />
+                        <p>
+                          Salasanan nimi: <strong>Harjoitus</strong>
+                        </p>
                       </div>
                     </>
                   )}
@@ -538,7 +541,8 @@ export default function PasswordCourse({
                             setWrittenConfirmed(event.target.checked)
                           }
                         />
-                        Olen kirjoittanut harjoitussalasanan muistiin tai muistan sen.
+                        Olen kirjoittanut harjoitussalasanan muistiin tai
+                        muistan sen.
                       </label>
                     </>
                   )}

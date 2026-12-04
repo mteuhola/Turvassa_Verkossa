@@ -70,7 +70,9 @@ export default function CourseSelection({
           </p>
         </header>
         <section aria-labelledby="courses-title">
-          <div className={styles.sectionHeading}></div>
+          <div className={styles.sectionHeading}>
+            <h2 id="courses-title">Kurssit</h2>
+          </div>
           <ul className={styles.courses}>
             {progressCourses.map((course) => {
               const details = courseDetails[course.id];
@@ -80,7 +82,7 @@ export default function CourseSelection({
                   <Link
                     to={course.path}
                     className={styles.course}
-                    aria-labelledby={`${course.id}-title`}
+                    aria-labelledby={`${course.id}-action ${course.id}-title`}
                   >
                     <span className={styles.courseIcon} aria-hidden="true">
                       <CourseIcon courseId={course.id} />
@@ -98,7 +100,7 @@ export default function CourseSelection({
                     </div>
                     <div className={styles.courseAction}>
                       <CourseProgress course={course} />
-                      <span className={styles.open}>
+                      <span id={`${course.id}-action`} className={styles.open}>
                         {course.isComplete
                           ? "Kertaa kurssia"
                           : started

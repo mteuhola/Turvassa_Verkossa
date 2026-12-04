@@ -29,12 +29,21 @@ function TheoryPages({
 }: TheoryProps) {
   const [finished, setFinished] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
+  const activeArticle = useRef<HTMLElement>(null);
+  const previousPage = useRef(0);
   const [pageIndex, setPageIndex] = useState(0);
   const pages = topic.content.sections;
   const isLastPage = pageIndex >= pages.length - 1;
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, [topic.path, finished]);
+
+  useEffect(() => {
+    if (previousPage.current === pageIndex) return;
+    previousPage.current = pageIndex;
+    const article = activeArticle.current;
+    (article?.querySelector("h2") ?? article)?.focus();
+  }, [pageIndex]);
 
   function changePage(nextIndex: number) {
     if (nextIndex < 0 || nextIndex >= pages.length) return;
@@ -76,18 +85,31 @@ function TheoryPages({
           {(pages.length ? pages : [undefined]).map((page, index) => (
             <article
               key={index}
+              ref={index === pageIndex ? activeArticle : undefined}
               className={styles.content}
-              aria-label={topic.title}
+              aria-label={
+                page?.heading ||
+                `${topic.title}, sivu ${index + 1} / ${Math.max(1, pages.length)}`
+              }
+              tabIndex={page?.heading ? undefined : -1}
               aria-hidden={index !== pageIndex}
               inert={index !== pageIndex}
               data-active={index === pageIndex}
             >
               {page && (
                 <section className={styles.section}>
-                  {page.heading && <h2>{page.heading}</h2>}
-                  {page.paragraphs.map((paragraph, paragraphIndex) => (
-                    <p key={paragraphIndex}>{paragraph}</p>
-                  ))}
+                  {page.heading && <h2 tabIndex={-1}>{page.heading}</h2>}
+                  {"reminders" in page ? (
+                    <ol>
+                      {page.reminders.map((reminder) => (
+                        <li key={reminder}>{reminder}</li>
+                      ))}
+                    </ol>
+                  ) : (
+                    page.paragraphs.map((paragraph, paragraphIndex) => (
+                      <p key={paragraphIndex}>{paragraph}</p>
+                    ))
+                  )}
                   {page.characterPortrait && (
                     <div className={styles.portrait}>
                       <CharacterPortrait courseId={course.id} complete />

@@ -4,9 +4,11 @@ import {
   Routes,
   Route,
   Navigate,
+  matchPath,
   useLocation,
 } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
+import { topicCourses } from "./pages/TopicSelection/topicCourses";
 import CourseSelection from "./pages/CourseSelection/CourseSelection";
 import { useTextSize } from "./useTextSize";
 import TopicSelection from "./pages/TopicSelection/TopicSelection";
@@ -77,6 +79,23 @@ const activityPaths = new Set([
   ...phishingModes.map((mode) => `/course/phishing/${mode}`),
 ]);
 
+function RouteTitle() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const course = topicCourses.find(({ path }) =>
+      matchPath({ path, end: false }, pathname),
+    );
+    const topic = course?.topics.find(({ path }) => matchPath(path, pathname));
+    const pageTitle = pathname === "/" ? "" : topic?.title;
+    document.title = [pageTitle, course?.title, "Turvassa Verkossa"]
+      .filter(Boolean)
+      .join(" | ");
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   const textSizeProps = useTextSize();
   const { courses, markComplete, resetProgress } = useCourseProgress();
@@ -89,6 +108,7 @@ function App() {
   return (
     <BrowserRouter>
       <CourseAccess courses={courses}>
+        <RouteTitle />
         <Routes>
           {activityRoutes.map(({ path, Component }) => (
             <Route

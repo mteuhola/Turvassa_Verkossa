@@ -22,10 +22,15 @@
   outline-offset: 4px;
 }
 .quizNav {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 10;
   background: var(--page-bg);
+}
+@media (min-height: 36rem) {
+  .quizNav {
+    position: sticky;
+    top: 0;
+  }
 }
 .notifications {
   position: relative;

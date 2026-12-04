@@ -77,11 +77,11 @@ export default function PhishingCourse({
                 }
               >
                 {visibleDestination === id
-                  ? "Piilota kohdeosoite"
-                  : "Näytä kohdeosoite"}
+                  ? "Piilota linkin osoite"
+                  : "Näytä linkin osoite"}
               </button>
               <span id={`destination-${id}`} hidden={visibleDestination !== id}>
-                Kohdeosoite: {destination}
+                Osoite: {destination}
               </span>
             </>
           ) : (

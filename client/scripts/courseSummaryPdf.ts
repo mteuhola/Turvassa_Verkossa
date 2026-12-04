@@ -123,7 +123,7 @@ async function createSummary(publicDir: string) {
       }
       doc.font("Helvetica").fontSize(14).fillColor("#292522");
       const reminders = content.sections.find(
-        (section) => section.heading === "Muista nämä",
+        (section) => section.heading === "Muista nämä:",
       );
       if (!reminders)
         throw new Error(`Missing course reminders for ${course.title}`);

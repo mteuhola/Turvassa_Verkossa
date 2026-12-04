@@ -1,9 +1,8 @@
 export interface TheoryContent {
-  sections: {
+  sections: ({
     heading?: string;
-    paragraphs: string[];
     characterPortrait?: boolean;
-  }[];
+  } & ({ paragraphs: string[] } | { reminders: string[] }))[];
 }
 
 export const courseIntroductions: Record<string, TheoryContent> = {
@@ -35,10 +34,10 @@ export const courseIntroductions: Record<string, TheoryContent> = {
       },
       {
         heading: "Muista nämä:",
-        paragraphs: [
-          "1. Valitse pitkät salasanat, joita on vaikea arvata.",
-          "2. Käytä eri salasanaa jokaisella sivustolla.",
-          "3. Suojaa sähköpostisi salasana erityisen hyvin.",
+        reminders: [
+          "Valitse pitkät salasanat, joita on vaikea arvata.",
+          "Käytä eri salasanaa jokaisella sivustolla.",
+          "Suojaa sähköpostisi salasana erityisen hyvin.",
         ],
       },
     ],
@@ -73,7 +72,7 @@ export const courseIntroductions: Record<string, TheoryContent> = {
         heading: "Muita epäilyttäviä merkkejä",
         paragraphs: [
           "Odottamaton tapahtuma: Voit saada viestin arvontavoitosta, vaikka et ole osallistunut arvontaan. Myös paketin saapumisilmoitus voi herättää epäilyksen, jos ei ole itse tilannut verkosta mitään.",
-          "Outo osoite: Viesti näyttää tulevan pankilta, mutta lähettäjän osoite tai viestin linkki näyttää kummalliselta. Esimerkiksi \"microsoft.com\" -> \"rnicrosoft.com\".",
+          'Outo osoite: Viesti näyttää tulevan pankilta, mutta lähettäjän osoite tai viestin linkki näyttää kummalliselta. Esimerkiksi "microsoft.com" -> "rnicrosoft.com".',
           "Epäilyttävä linkki: Linkki voi johtaa eri sivulle kuin viestissä kerrotaan. Luotettavalta näyttävä linkki ei siis aina vie sille verkkosivulle kuin se antaa ymmärtää.",
           "Odottamaton liite: Viestin mukana voi tulla tiedosto, jonka avaaminen voi asentaa haittaohjelman laitteellesi. Älä avaa epäilyttävän viestin liitteitä.",
           "Salailu: Huijari voi yrittää estää sinua kysymästä neuvoa muilta. Näin hän yrittää estää huijauksen paljastumisen.",
@@ -89,10 +88,10 @@ export const courseIntroductions: Record<string, TheoryContent> = {
       },
       {
         heading: "Muista nämä:",
-        paragraphs: [
-          "1. Kiireen tunne ja salaisten tietojen pyytäminen ovat huijausviestin varoitusmerkkejä.",
-          "2. Aidolta näyttävä viesti tai uskottava puhelu voi olla huijaus.",
-          "3. Älä anna salasanoja tai pankkitunnuksia viestin tai puhelun pyynnöstä.",
+        reminders: [
+          "Kiireen tunne ja salaisten tietojen pyytäminen ovat huijausviestin varoitusmerkkejä.",
+          "Aidolta näyttävä viesti tai uskottava puhelu voi olla huijaus.",
+          "Älä anna salasanoja tai pankkitunnuksia viestin tai puhelun pyynnöstä.",
         ],
       },
     ],
@@ -125,10 +124,10 @@ export const courseIntroductions: Record<string, TheoryContent> = {
       },
       {
         heading: "Muista nämä:",
-        paragraphs: [
-          "1. Huijarit rakentavat luottamusta ystävällisyydellä, kehuilla ja houkuttelevilla lupauksilla.",
-          "2. Huijauksen kohteeksi voi joutua kuka tahansa.",
-          "3. Jos jokin vaikuttaa liian hyvältä ollakseen totta, siihen kannattaa suhtautua varauksella.",
+        reminders: [
+          "Huijarit rakentavat luottamusta ystävällisyydellä, kehuilla ja houkuttelevilla lupauksilla.",
+          "Huijauksen kohteeksi voi joutua kuka tahansa.",
+          "Jos jokin vaikuttaa liian hyvältä ollakseen totta, siihen kannattaa suhtautua varauksella.",
         ],
       },
       {
@@ -166,7 +165,7 @@ export const passwordTheory: TheoryContent = {
         "Salasanojen hallintaohjelma pitää salasanasi tallessa yhdessä paikassa. Se voi luoda sinulle uusia, vahvoja salasanoja ja täyttää niitä automaattisesti kirjautuessasi eri sivustoille.",
         "Salasanojen hallintaohjelmaan kirjaudutaan yleensä yhdellä pääsalasanalla. Valitse erityisen vahva pääsalasana, jota et käytä missään muussa palvelussa.",
         "Salasanoja voi tallentaa myös verkkoselaimeen, kuten Chromeen tai Edgeen. Yhteen selaimeen tallennetut salasanat eivät yleensä näy itsestään toisessa selaimessa.",
-        "Valitse tunnettu ja luotettava salasanojen hallintaohjelma. Jos et tiedä, mikä ohjelma sopisi sinulle, voit pyytää valintaan apua esimerkiksi läheiseltä tai etsiä verkosta neuvoja."
+        "Valitse tunnettu ja luotettava salasanojen hallintaohjelma. Jos et tiedä, mikä ohjelma sopisi sinulle, voit pyytää valintaan apua esimerkiksi läheiseltä tai etsiä verkosta neuvoja.",
       ],
     },
     {
@@ -185,10 +184,10 @@ export const passwordTheory: TheoryContent = {
     },
     {
       heading: "Muista nämä:",
-      paragraphs: [
-        "1. Kaikkia salasanoja ei tarvitse muistaa ulkoa. Voit säilyttää ne turvallisesti vihossa tai salasanojen hallintaohjelmassa.",
-        "2. Suojaa tärkeät tilit myös kaksivaiheisella tunnistautumisella, jos sellainen on käytettävissä.",
-        "3. Älä hyväksy kirjautumispyyntöä tai syötä kirjautumiskoodia, jos et itse ole kirjautumassa.",
+      reminders: [
+        "Kaikkia salasanoja ei tarvitse muistaa ulkoa. Voit säilyttää ne turvallisesti vihossa tai salasanojen hallintaohjelmassa.",
+        "Suojaa tärkeät tilit myös kaksivaiheisella tunnistautumisella, jos sellainen on käytettävissä.",
+        "Älä hyväksy kirjautumispyyntöä tai syötä kirjautumiskoodia, jos et itse ole kirjautumassa.",
       ],
     },
   ],
@@ -230,10 +229,10 @@ export const phishingTheory: TheoryContent = {
     },
     {
       heading: "Muista nämä:",
-      paragraphs: [
-        "1. Jos viesti tai puhelu tuntuu epäilyttävältä, älä toimi kiireessä. Tarkista asia itse palvelun omasta sovelluksesta tai tutulta verkkosivulta.",
-        "2. Jos annoit pankkitietoja tai rahaa, ota heti yhteyttä pankkiisi ja tee nettivinkki tai rikosilmoitus poliisille.",
-        "3. Kerro tapahtuneesta ja pyydä apua. Huijauksen kohteeksi joutumista ei tarvitse hävetä.",
+      reminders: [
+        "Jos viesti tai puhelu tuntuu epäilyttävältä, älä toimi kiireessä. Tarkista asia itse palvelun omasta sovelluksesta tai tutulta verkkosivulta.",
+        "Jos annoit pankkitietoja tai rahaa, ota heti yhteyttä pankkiisi ja tee nettivinkki tai rikosilmoitus poliisille.",
+        "Kerro tapahtuneesta ja pyydä apua. Huijauksen kohteeksi joutumista ei tarvitse hävetä.",
       ],
     },
   ],
@@ -256,7 +255,7 @@ export const investmentTheory: TheoryContent = {
         "Huijari voi hoputtaa sinua päättämään heti. Hän saattaa esimerkiksi sanoa, että tarjous on voimassa vain rajoitetun ajan.",
         "Epäilyttävää on myös se, jos sijoituksen riskeistä ei kerrota. Tarjoaja voi vältellä kysymyksiä tai pyytää sinua pitämään tarjouksen salassa.",
         "Sijoituskohteen mainos ja verkkosivu voivat näyttää täysin aidoilta. Huijari saattaa jopa tehdä tekoälyllä videon, jossa tunnettu henkilö näyttää suosittelevan sijoitusta. Pelkkä siisti ulkoasu ei siis todista tarjousta luotettavaksi.",
-        "Sijoituksen tarjoajan ystävällisyys ei kuitenkaan yksin ole merkki huijauksesta: tarkastele sijoitustarjousta ja sen esittäjän toimintaa kokonaisuutena."
+        "Sijoituksen tarjoajan ystävällisyys ei kuitenkaan yksin ole merkki huijauksesta: tarkastele sijoitustarjousta ja sen esittäjän toimintaa kokonaisuutena.",
       ],
     },
     {
@@ -278,10 +277,10 @@ export const investmentTheory: TheoryContent = {
     },
     {
       heading: "Muista nämä:",
-      paragraphs: [
-        "1. Suuret tuottolupaukset ilman riskejä, hoputtaminen ja sijoittamisen salailu muilta ovat huijauksen varoitusmerkkejä.",
-        "2. Aidolta näyttävä sijoitussivusto tai tunnetun henkilön kuva ei todista sijoituskohdetta luotettavaksi.",
-        "3. Jos epäilet huijausta, älä maksa lisää. Jos olet jo lähettänyt rahaa, ota mahdollisimman pian yhteyttä pankkiisi."
+      reminders: [
+        "Suuret tuottolupaukset ilman riskejä, hoputtaminen ja sijoittamisen salailu muilta ovat huijauksen varoitusmerkkejä.",
+        "Aidolta näyttävä sijoitussivusto tai tunnetun henkilön kuva ei todista sijoituskohdetta luotettavaksi.",
+        "Jos epäilet huijausta, älä maksa lisää. Jos olet jo lähettänyt rahaa, ota mahdollisimman pian yhteyttä pankkiisi.",
       ],
     },
   ],
@@ -323,10 +322,10 @@ export const romanceTheory: TheoryContent = {
     },
     {
       heading: "Muista nämä:",
-      paragraphs: [
-        "1. Pitkä viestittely tai aidolta näyttävät kuvat eivät yksin todista uutta tuttavuutta rehelliseksi.",
-        "2. Toistuvat rahapyynnöt, salailu, syyllistäminen ja painostaminen ovat syitä pysähtyä miettimään suhdetta.",
-        "3. Jos epäilet huijausta, älä lähetä lisää rahaa. Kerro tilanteesta ihmiselle, johon luotat."
+      reminders: [
+        "Pitkä viestittely tai aidolta näyttävät kuvat eivät yksin todista uutta tuttavuutta rehelliseksi.",
+        "Toistuvat rahapyynnöt, salailu, syyllistäminen ja painostaminen ovat syitä pysähtyä miettimään suhdetta.",
+        "Jos epäilet huijausta, älä lähetä lisää rahaa. Kerro tilanteesta ihmiselle, johon luotat.",
       ],
     },
   ],

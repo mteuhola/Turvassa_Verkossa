@@ -59,7 +59,7 @@ export default function KaarloActivity({
                 : stage === "email"
                   ? (email?.context ?? "")
                   : stage === "recovery"
-                    ? "Kaarlo: Minua hieman nolottaa, mutta minun täytyy tunnustaa jotakin. Avasin kolme päivää sitten yhden viestin linkin. En osannut epäillä viestin aitoutta ollenkaan, ja annoin sivustolle tietojani. Sen jälkeen huijausviestejä on tuntunut tulevan enemmän. Mitä minun pitäisi nyt tehdä?"
+                    ? "Kaarlo: Minua hieman nolottaa, mutta minun täytyy tunnustaa jotakin. Sain kolme päivää sitten oudon tekstiviestin ja avasin viestin linkin. En osannut epäillä viestin aitoutta ollenkaan, ja annoin sivustolle tietojani. Sen jälkeen huijausviestejä on tuntunut tulevan enemmän. Mitä minun pitäisi nyt tehdä?"
                     : "Kaarlo: Kiitos, että autoit minua arvioimaan viestejä rauhassa. Nyt uskallan taas lukea viestini. Kiitos paljon avustasi!"}
             </p>
           </div>

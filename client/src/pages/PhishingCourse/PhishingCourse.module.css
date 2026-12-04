@@ -398,6 +398,7 @@
   display: inline-flex;
   align-items: center;
   justify-self: start;
+  max-width: 100%;
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--border);
@@ -408,7 +409,8 @@
     500 1rem/1.4 "DM Sans",
     Arial,
     sans-serif;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 .markSuspicious[data-found="true"] {
@@ -596,6 +598,7 @@
     position: absolute;
     right: calc(100% + 16px);
     width: max-content;
+    max-width: 15rem;
   }
 }
 

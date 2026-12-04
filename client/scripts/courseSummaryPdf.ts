@@ -48,6 +48,9 @@ async function createSummary(publicDir: string) {
   const doc = new PDFDocument({
     size: "A4",
     margin: 28,
+    pdfVersion: "1.5",
+    tagged: true,
+    displayTitle: true,
     lang: "fi",
     info: { Title: "Turvassa Verkossa: Kurssien tiivistelmä" },
   });
@@ -59,6 +62,8 @@ async function createSummary(publicDir: string) {
   });
 
   const left = doc.page.margins.left;
+  const documentStructure = doc.struct("Document");
+  doc.addStructure(documentStructure);
   const right = doc.page.width - doc.page.margins.right;
   const title = "Turvassa Verkossa";
   doc.font("Times-Bold").fontSize(28);
@@ -72,6 +77,7 @@ async function createSummary(publicDir: string) {
     "utf8",
   );
   doc
+    .markContent("Artifact", { type: "Layout" })
     .save()
     .translate(brandLeft, shieldY)
     .scale(logoSize / 24)
@@ -81,20 +87,29 @@ async function createSummary(publicDir: string) {
   for (const [, path] of shield.matchAll(/<path\s+d="([^"]+)"/g)) {
     doc.path(path).stroke("#865c3a");
   }
-  doc
-    .restore()
-    .fillColor("#513b2a")
-    .text(title, brandLeft + logoSize + gap, doc.y);
-  doc
-    .font("Helvetica")
-    .fontSize(15)
-    .text("Kurssien tiivistelmä", left, doc.y, { align: "center" });
+  doc.restore().endMarkedContent();
+  documentStructure.add(
+    doc.struct("P", {}, () => {
+      doc.fillColor("#513b2a").text(title, brandLeft + logoSize + gap, doc.y);
+    }),
+  );
+  documentStructure.add(
+    doc.struct("H1", {}, () => {
+      doc
+        .font("Helvetica")
+        .fontSize(15)
+        .text("Kurssien tiivistelmä", left, doc.y, { align: "center" });
+    }),
+  );
   const sprite = resolve(publicDir, "images/course-characters.png");
   const portraitSize = 68;
   const portraitX = right - portraitSize;
 
   for (const [index, course] of courses.entries()) {
+    const section = doc.struct("Sect");
+    documentStructure.add(section);
     const top = doc.y + 9;
+    doc.markContent("Artifact", { type: "Layout" });
     doc.moveTo(left, top).lineTo(right, top).strokeColor("#b8aa9b").stroke();
     const portraitY = top + 8;
     doc
@@ -108,35 +123,55 @@ async function createSummary(publicDir: string) {
     doc.image(sprite, portraitX - index * portraitSize, portraitY, {
       width: portraitSize * 3,
     });
-    doc.restore();
-    doc
-      .font("Times-Bold")
-      .fontSize(18)
-      .fillColor(course.color)
-      .text(course.title, left, portraitY);
+    doc.restore().endMarkedContent();
+    section.add(
+      doc.struct("H2", {}, () => {
+        doc
+          .font("Times-Bold")
+          .fontSize(18)
+          .fillColor(course.color)
+          .text(course.title, left, portraitY);
+      }),
+    );
     for (const { content, heading } of course.lessons) {
       if (heading) {
-        doc
-          .font("Helvetica-Bold")
-          .fontSize(13.5)
-          .fillColor(course.color)
-          .text(heading, left, doc.y + 8);
+        section.add(
+          doc.struct("H3", {}, () => {
+            doc
+              .font("Helvetica-Bold")
+              .fontSize(13.5)
+              .fillColor(course.color)
+              .text(heading, left, doc.y + 8);
+          }),
+        );
       }
       doc.font("Helvetica").fontSize(12).fillColor("#292522");
-      const reminders = content.sections.find(
-        (section) => section.heading === "Muista nämä:",
-      );
-      if (!reminders)
+      const recap = content.sections.find((section) => "reminders" in section);
+      if (!recap)
         throw new Error(`Missing course reminders for ${course.title}`);
-      for (const paragraph of reminders.paragraphs) {
+      const list = doc.struct("L");
+      section.add(list);
+      for (const reminder of recap.reminders) {
         const y = doc.y + 5;
         const textRight =
           y < portraitY + portraitSize + 3 ? portraitX - 10 : right;
-        doc.circle(left + 2, y + 6, 1.4).fill();
-        doc.text(paragraph.replace(/^\d+\.\s*/, ""), left + 11, y, {
-          width: textRight - left - 11,
-          lineGap: 2,
-        });
+        doc
+          .markContent("Artifact", { type: "Layout" })
+          .circle(left + 2, y + 6, 1.4)
+          .fill()
+          .endMarkedContent();
+        const item = doc.struct("LI");
+        list.add(item);
+        const body = doc.struct("LBody");
+        item.add(body);
+        body.add(
+          doc.struct("P", {}, () => {
+            doc.text(reminder, left + 11, y, {
+              width: textRight - left - 11,
+              lineGap: 2,
+            });
+          }),
+        );
       }
     }
   }

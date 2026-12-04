@@ -68,7 +68,8 @@
 .pageCount:focus {
   outline: none;
 }
-.section p {
+.section p,
+.section li {
   margin: 0 0 20px;
 }
 .continue {

@@ -49,7 +49,7 @@ async function createSummary(publicDir: string) {
     size: "A4",
     margin: 28,
     lang: "fi",
-    info: { Title: "Turvassa Verkossa | Kurssien tiivistelmä" },
+    info: { Title: "Turvassa Verkossa: Kurssien tiivistelmä" },
   });
   const chunks: Buffer[] = [];
   doc.on("data", (chunk: Buffer) => chunks.push(chunk));
@@ -64,6 +64,7 @@ async function createSummary(publicDir: string) {
   doc.font("Times-Bold").fontSize(28);
   const logoSize = 31;
   const gap = 6;
+  const shieldY = doc.y - 6;
   const brandLeft =
     (doc.page.width - doc.widthOfString(title) - gap - logoSize) / 2;
   const shield = await readFile(
@@ -72,7 +73,7 @@ async function createSummary(publicDir: string) {
   );
   doc
     .save()
-    .translate(brandLeft, doc.y)
+    .translate(brandLeft, shieldY)
     .scale(logoSize / 24)
     .lineWidth(1.5)
     .lineCap("round")
@@ -117,18 +118,18 @@ async function createSummary(publicDir: string) {
       if (heading) {
         doc
           .font("Helvetica-Bold")
-          .fontSize(14)
+          .fontSize(13.5)
           .fillColor(course.color)
-          .text(heading, left, doc.y + 5);
+          .text(heading, left, doc.y + 8);
       }
-      doc.font("Helvetica").fontSize(14).fillColor("#292522");
+      doc.font("Helvetica").fontSize(12).fillColor("#292522");
       const reminders = content.sections.find(
         (section) => section.heading === "Muista nämä:",
       );
       if (!reminders)
         throw new Error(`Missing course reminders for ${course.title}`);
       for (const paragraph of reminders.paragraphs) {
-        const y = doc.y + 4;
+        const y = doc.y + 5;
         const textRight =
           y < portraitY + portraitSize + 3 ? portraitX - 10 : right;
         doc.circle(left + 2, y + 6, 1.4).fill();

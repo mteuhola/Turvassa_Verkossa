@@ -173,7 +173,7 @@ export const passwordTheory: TheoryContent = {
       heading: "Kaksivaiheinen tunnistautuminen",
       paragraphs: [
         "Kaksivaiheinen tunnistautuminen tarkoittaa, että pelkkä salasana ei riitä kirjautumiseen. Palvelu voi pyytää lisäksi esimerkiksi puhelimeesi lähetetyn koodin.",
-        "Tämä lisäsuoja kannattaa ottaa käyttöön etenkin sähköpostissa. Jos puhelimeesi tulee kirjautumispyyntö, jota et ole itse tehnyt, älä hyväksy sitä. Pidä myös vahvistuskoodit omana tietonasi.",
+        "Tämä lisäsuoja kannattaa ottaa käyttöön etenkin sähköpostissa. Jos puhelimeesi tulee kirjautumispyyntö, jota et ole itse tehnyt, älä hyväksy sitä. Älä myöskään kerro vahvistuskoodeja muille.",
       ],
     },
     {
@@ -217,7 +217,7 @@ export const phishingTheory: TheoryContent = {
       heading: "Miten toimia epäilyttävässä puhelussa?",
       paragraphs: [
         "Jos soittaja pyytää pankkitunnuksia, rahansiirtoa tai lupaa käyttää laitettasi etänä, katkaise puhelu. Älä anna tunnuksia tai asenna ohjelmia hänen ohjeidensa mukaan.",
-        "Jos soittaja kertoo olevansa pankista tai viranomaiselta, voit tarkistaa asian itse. Etsi oikea puhelinnumero muualta kuin soittajan antamasta viestistä ja soita siihen.",
+        "Jos soittaja kertoo olevansa pankista tai viranomaispalvelusta, voit tarkistaa asian itse. Etsi oikea puhelinnumero muualta kuin soittajan antamasta viestistä ja soita siihen.",
       ],
     },
     {

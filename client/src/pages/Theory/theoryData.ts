@@ -179,7 +179,7 @@ export const passwordTheory: TheoryContent = {
     {
       heading: "Kirjautuminen ilman salasanaa",
       paragraphs: [
-        "Osa palveluista tarjoaa pääsyavaimen. Sen avulla voit kirjautua ilman, että kirjoitat salasanaa.",
+        "Osa verkkopalveluista tarjoaa pääsyavaimen. Sen avulla voit kirjautua ilman, että kirjoitat salasanaa.",
         "Voit esimerkiksi käyttää puhelimen sormenjälkeä, kasvojentunnistusta tai lukituskoodia. Pääsyavaimet eivät vielä ole käytössä kaikissa palveluissa.",
       ],
     },
@@ -272,7 +272,7 @@ export const investmentTheory: TheoryContent = {
       paragraphs: [
         "Jos epäilet sijoitushuijausta, älä maksa huijarille enää lisää rahaa. Lopeta myös yhteydenpito epäiltyyn huijariin. Jos olet jo lähettänyt rahaa, ota heti yhteyttä pankkiisi sen virallisesta numerosta.",
         "Tee rikosilmoitus tai nettivinkki poliisille ja säilytä viestit sekä todisteet maksuista. Ole varovainen, jos sinulle luvataan antaa rahasi takaisin maksua vastaan. Sekin voi olla huijaus.",
-        "Jos annoit huijarille salasanasi, vaihda se heti palvelun oikeilla verkkosivuilla tai sovelluksessa. Vaihda salasana myös muissa palveluissa, joissa olet käyttänyt samaa salasanaa.",
+        "Jos annoit huijarille salasanasi, vaihda se heti palvelun oikeilla verkkosivuilla tai sovelluksessa. Vaihda salasana myös muilla sivustoilla, joilla olet käyttänyt samaa salasanaa.",
         "Sijoitushuijaus voi aiheuttaa rahallisen menetyksen lisäksi pettymystä ja huolta. Tapahtunutta ei tarvitse hävetä tai selvittää yksin. Voit puhua tapahtuneesta läheiselle. Avun pyytäminen on järkevää. Myös Rikosuhripäivystys (RIKU) auttaa.",
       ],
     },
@@ -281,7 +281,7 @@ export const investmentTheory: TheoryContent = {
       paragraphs: [
         "1. Suuret tuottolupaukset ilman riskejä, hoputtaminen ja sijoittamisen salailu muilta ovat huijauksen varoitusmerkkejä.",
         "2. Aidolta näyttävä sijoitussivusto tai tunnetun henkilön kuva ei todista sijoituskohdetta luotettavaksi.",
-        "3. Jos epäilet huijausta, älä maksa enää lisää. Jos olet jo lähettänyt rahaa, ota mahdollisimman pian yhteyttä pankkiisi."
+        "3. Jos epäilet huijausta, älä maksa lisää. Jos olet jo lähettänyt rahaa, ota mahdollisimman pian yhteyttä pankkiisi."
       ],
     },
   ],

@@ -217,7 +217,7 @@ export const phishingTheory: TheoryContent = {
       heading: "Miten toimia epäilyttävässä puhelussa?",
       paragraphs: [
         "Jos soittaja pyytää pankkitunnuksia, rahansiirtoa tai lupaa käyttää laitettasi etänä, katkaise puhelu. Älä anna tunnuksia tai asenna ohjelmia hänen ohjeidensa mukaan.",
-        "Jos soittaja kertoo olevansa pankista tai viranomaispalvelusta, voit tarkistaa asian itse. Etsi oikea puhelinnumero muualta kuin soittajan antamasta viestistä ja soita siihen.",
+        "Jos soittaja kertoo olevansa pankista tai muusta viranomaispalvelusta, voit tarkistaa asian itse. Etsi oikea puhelinnumero muualta kuin soittajan antamasta viestistä ja soita siihen.",
       ],
     },
     {

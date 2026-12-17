@@ -36,7 +36,7 @@ export default function TopicSelection({
                 const locked = !canEnterTopic(course, topic.path);
                 const content = (
                   <>
-                    <span className={styles.number} aria-hidden="true">
+                    <span className={`grid aspect-square place-items-center rounded-full ${locked ? "" : "bg-course-tint text-course-ink"} ${styles.number}`} aria-hidden="true">
                       {index + 1}
                     </span>
                     <div className={styles.content}>

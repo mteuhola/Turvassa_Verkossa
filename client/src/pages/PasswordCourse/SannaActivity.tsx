@@ -7,7 +7,6 @@ import type { TextSizeProps } from "../../components/TextSizeControl";
 import CompletionBadge from "../../components/CompletionBadge";
 import { CharacterPortrait } from "../../components/CourseGuide";
 import type { ActivityProgressProps } from "../../progress/courseProgress";
-import { MAX_PASSWORD_LENGTH } from "./passwordStrength";
 import { toggleSelection } from "../../selection";
 import {
   canSignInAsSanna,
@@ -376,22 +375,17 @@ export default function SannaActivity({
                     Luo salasana automaattisesti
                   </button>
                 </div>
-                <input
+                <output
                   id="sanna-password"
-                  type={visible ? "text" : "password"}
-                  value={password}
-                  readOnly
-                  autoComplete="off"
-                  autoCapitalize="off"
-                  autoCorrect="off"
-                  spellCheck={false}
                   aria-describedby="sanna-strength"
-                  aria-invalid={password.length > MAX_PASSWORD_LENGTH}
-                />
+                >
+                  {visible ? password : "•".repeat(password.length)}
+                </output>
                 <div className={styles.controls}>
                   <button
                     type="button"
                     aria-pressed={visible}
+                    disabled={!password}
                     onClick={() => setVisible(!visible)}
                   >
                     {visible ? "Piilota salasana" : "Näytä salasana"}

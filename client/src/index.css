@@ -1,3 +1,12 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("./");
+
+@theme inline {
+  --color-course-ink: var(--course-ink);
+  --color-course-tint: var(--course-tint);
+}
+
 :root {
   --page-gutter: clamp(16px, 3vw, 40px);
   --content-width: 76rem;

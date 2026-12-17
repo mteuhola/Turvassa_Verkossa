@@ -5,6 +5,7 @@ import {
 
 interface TopicDetails {
   id: string;
+  coins: number;
   isComplete: boolean;
   title: string;
   description: string;
@@ -44,6 +45,7 @@ const courseCatalog: CourseCatalogEntry[] = [
     topics: [
       {
         id: "password-strength",
+        coins: 10,
         isComplete: false,
         title: "Kuinka kaikki salasanat voi muistaa?",
         description: "Opi keinoja salasanojen muistamiseen. ",
@@ -67,6 +69,7 @@ const courseCatalog: CourseCatalogEntry[] = [
     topics: [
       {
         id: "safe-responses",
+        coins: 10,
         kind: "activity",
         isComplete: false,
         title: "Kuinka toimia epäilyttävän viestin kanssa?",
@@ -92,6 +95,7 @@ const courseCatalog: CourseCatalogEntry[] = [
     topics: [
       {
         id: "investment-offers",
+        coins: 10,
         kind: "activity",
         isComplete: false,
         title: "Sijoitushuijaukset",
@@ -109,6 +113,7 @@ export const topicCourses: TopicCourse[] = courseCatalog.map(
     topics: [
       {
         id: "introduction",
+        coins: 10,
         kind: "theory",
         isComplete: false,
         title: "Johdanto",
@@ -122,6 +127,7 @@ export const topicCourses: TopicCourse[] = courseCatalog.map(
         : [
             {
               id: "theory",
+              coins: 10,
               kind: "activity" as const,
               isComplete: false,
               title: "Romanssihuijaukset",
@@ -132,12 +138,14 @@ export const topicCourses: TopicCourse[] = courseCatalog.map(
           ]),
       {
         ...helpActivity,
+        coins: 20,
         kind: "activity",
         isComplete: false,
         path: `${course.path}/${helpActivity.id}`,
       },
       {
         id: "quiz",
+        coins: 30,
         kind: "quiz",
         isComplete: false,
         title: "Kurssin tietovisa",

@@ -5,6 +5,7 @@ main.book {
   margin: 32px auto 48px;
   padding: clamp(28px, 4vw, 64px) clamp(24px, 5vw, 80px);
   background: var(--paper);
+  border-top: 3px solid var(--course-ink, var(--warm-accent));
   border-radius: 3px 10px 10px 3px;
   box-shadow: 0 12px 28px rgb(53 45 38 / 12%);
 }

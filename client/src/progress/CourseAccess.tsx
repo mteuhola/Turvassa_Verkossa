@@ -6,9 +6,13 @@ import { CourseProgressContext } from "./CourseProgressContext";
 
 export default function CourseAccess({
   courses,
+  balance,
+  earnedCoins,
   children,
 }: {
   courses: TopicCourse[];
+  balance: number;
+  earnedCoins: number;
   children: ReactNode;
 }) {
   const { pathname } = useLocation();
@@ -19,6 +23,8 @@ export default function CourseAccess({
     }
   }
   return (
-    <CourseProgressContext value={courses}>{children}</CourseProgressContext>
+    <CourseProgressContext value={{ courses, balance, earnedCoins }}>
+      {children}
+    </CourseProgressContext>
   );
 }

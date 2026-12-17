@@ -1,8 +1,7 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Navbar from "../../components/Navbar";
+import coin from "../../assets/kyberkolikko.svg";
 import FeedbackForm from "../../components/FeedbackForm";
-import DebugProgressReset from "../../components/DebugProgressReset";
-import { debugToolsEnabled } from "../../progress/debug";
 import { Link } from "react-router-dom";
 import CourseProgress from "../../components/CourseProgress";
 import { CourseIcon } from "../../components/icons";
@@ -31,39 +30,36 @@ const courseDetails: Record<string, { description: string; duration: string }> =
 
 export default function CourseSelection({
   progressCourses,
+  golden,
   onResetProgress,
   ...textSizeProps
 }: TextSizeProps & {
   progressCourses: TopicCourse[];
+  golden: boolean;
   onResetProgress: () => boolean;
 }) {
   const aboutDialog = useRef<HTMLDialogElement>(null);
 
+  useEffect(() => {
+    const dialog = aboutDialog.current;
+    if (!dialog || dialog.open) return;
+
+    const storageKey = "turvassa-verkossa-about-shown";
+    try {
+      if (sessionStorage.getItem(storageKey)) return;
+      dialog.showModal();
+      sessionStorage.setItem(storageKey, "1");
+    } catch {
+      // Storage can be unavailable in restricted browsing contexts.
+    }
+  }, []);
+
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-golden={golden}>
       <Navbar {...textSizeProps} />
-      <main className={styles.main}>
+      <main className={`${styles.main} ${styles.selection}`}>
         <header className={styles.hero}>
-          <div className={styles.heroHeading}>
-            <h1>Tervetuloa oppimaan!</h1>
-            <div className={styles.heroActions}>
-              <button
-                type="button"
-                className={styles.aboutButton}
-                aria-haspopup="dialog"
-                aria-controls="about-site-dialog"
-                onClick={() => aboutDialog.current?.showModal()}
-              >
-                Mikä tämä sivusto on?
-              </button>
-              <a
-                className={styles.aboutButton}
-                href="/kurssien-tiivistelma.pdf"
-              >
-                Avaa kurssien tiivistelmä (PDF)
-              </a>
-            </div>
-          </div>
+          <h1>Tervetuloa oppimaan!</h1>
           <p>
             Täällä voit harjoitella turvallista verkon käyttöä. Voit edetä omaan
             tahtiisi. Muistathan sulkea välilehden lopettaessasi.
@@ -81,10 +77,10 @@ export default function CourseSelection({
                 <li key={course.id} data-course={course.id}>
                   <Link
                     to={course.path}
-                    className={styles.course}
+                    className={`group ${styles.course}`}
                     aria-labelledby={`${course.id}-action ${course.id}-title`}
                   >
-                    <span className={styles.courseIcon} aria-hidden="true">
+                    <span className={`aspect-square rounded-xl bg-course-tint ${styles.courseIcon}`} aria-hidden="true">
                       <CourseIcon courseId={course.id} />
                     </span>
                     <div className={styles.content}>
@@ -106,7 +102,7 @@ export default function CourseSelection({
                           : started
                             ? "Jatka kurssia"
                             : "Avaa kurssi"}
-                        <span aria-hidden="true">→</span>
+                        <span className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1" aria-hidden="true">→</span>
                       </span>
                     </div>
                   </Link>
@@ -115,8 +111,25 @@ export default function CourseSelection({
             })}
           </ul>
         </section>
-        <FeedbackForm />
-        {debugToolsEnabled && <DebugProgressReset onReset={onResetProgress} />}
+        <div className={styles.heroActions}>
+          <button
+            type="button"
+            className={styles.aboutButton}
+            aria-haspopup="dialog"
+            aria-controls="about-site-dialog"
+            onClick={() => aboutDialog.current?.showModal()}
+          >
+            Mikä tämä sivusto on?
+          </button>
+          <a className={styles.aboutButton} href="/kurssien-tiivistelma.pdf">
+            Avaa kurssien tiivistelmä (PDF)
+          </a>
+          <Link className={styles.aboutButton} to="/api/store">
+            <img src={coin} alt="" width="24" height="24" />
+            Kolikkokauppa
+          </Link>
+        </div>
+        <FeedbackForm onResetProgress={onResetProgress} />
       </main>
       <dialog
         ref={aboutDialog}
@@ -129,19 +142,28 @@ export default function CourseSelection({
           <h2 id="about-site-title">Mikä tämä sivusto on?</h2>
           <p id="about-site-description">
             Tämä sivusto on osa tietotekniikan diplomityötä, jossa arvioidaan
-            pelillisen oppimisympäristön vaikutusta tietoturvataitojen
+            pelillistetyn oppimisympäristön vaikutusta tietoturvataitojen
             oppimiseen.
             <br />
             <br />
             Sivuston on tarkoitus tarjota käyttäjilleen hyödyllistä ja opettavaa
             sisältöä, joten palautteen antaminen on arvostettua! Palautetta on
             mahdollista antaa päävalikon alareunasta{" "}
-            <strong>Anna palautetta</strong> -painikkeen kautta.
+            <strong>Anna palautetta</strong> -painikkeen kautta. 
+            Jos haluat aloittaa kokonaan alusta, voit painaa alareunan{" "}
+            <strong>Nollaa edistyminen</strong> -painiketta.
             <br />
             <br />
             Sivusto ei kysy henkilökohtaisia tietojasi, eikä tänne tarvitse
             luoda käyttäjää edetäkseen tehtävissä. Palautetta hyödynnetään
-            sisällön parantamisessa ja diplomityön aineistona.
+            sisällön parantamisessa ja diplomityön aineistona. Tämän tekstilaatikon
+            saat uudelleen näkyviin <strong>Mikä tämä sivusto on?</strong> -painikkeella.
+            <br />
+            <br />
+            Tehtävien suorittamisesta saat opetusympäristön sisäisiä{" "}
+            <span className={styles.currency}>KyberKolikoita<img src={coin} alt="" /></span>. Niillä voit
+            "ostaa" lisää tehtäviä sekä sivuston koristeita päävalikon <strong>Kolikkokauppa</strong>-sivulta. 
+            Kolikoita voi ansaita ainoastaan tehtävistä, eikä niihin voi käyttää oikeaa rahaa.
             <br />
             <br />
             Mukavia oppimishetkiä sivuston parissa!

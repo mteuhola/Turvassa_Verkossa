@@ -1,6 +1,17 @@
 .main {
   max-width: 52rem;
 }
+.main section button {
+  border: 1px solid var(--course-ink);
+}
+@media (hover: hover) {
+  .main section button:enabled:hover {
+    box-shadow: inset 0 0 0 2px var(--course-ink);
+  }
+  .conversationChoices button:enabled:hover {
+    background: var(--course-tint);
+  }
+}
 .quote {
   margin: 20px 0;
   padding: 20px;
@@ -73,6 +84,7 @@
   overflow-wrap: anywhere;
 }
 .conversationChoices button[aria-pressed="true"] {
+  box-shadow: inset 5px 0 var(--course-ink);
   background: var(--course-tint);
   border-color: var(--course-ink);
   color: var(--course-notice-ink);

@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
+import { CourseProgressContext } from "../progress/CourseProgressContext";
+import CoinAmount from "./CoinAmount";
 import { Link } from "react-router-dom";
 import TextSizeControl, { type TextSizeProps } from "./TextSizeControl";
 import styles from "./Navbar.module.css";
@@ -18,6 +20,7 @@ export default function Navbar({
   className = "",
   ...textSizeProps
 }: NavbarProps) {
+  const { balance } = useContext(CourseProgressContext);
   return (
     <nav className={`${styles.nav} ${className}`} aria-label="Päänavigaatio">
       <Link to="/" className={styles.brand}>
@@ -31,6 +34,7 @@ export default function Navbar({
         <span>Turvassa Verkossa</span>
       </Link>
       <div className="nav-actions">
+        <CoinAmount amount={balance} />
         {backTo && (
           <Link to={backTo}>
             <span aria-hidden="true">←&nbsp;</span>

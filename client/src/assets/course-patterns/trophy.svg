@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <svg id="cup" width="36" height="40" viewBox="0 0 40 44" stroke="#755018" stroke-width="2">
+      <path d="M11 7H5v5c0 6 4 9 9 9M29 7h6v5c0 6-4 9-9 9"/>
+      <path d="M11 4h18v11c0 7-4 11-9 11s-9-4-9-11V4Z" fill="#ecc04e"/>
+      <path d="m20 9 2 4 4 .6-3 3 .7 4.4-3.7-2-3.7 2 .7-4.4-3-3 4-.6Z" fill="#755018" stroke="none"/>
+      <path d="M20 26v9m-8 5v-5h16v5H12Z" stroke-linejoin="round"/>
+    </svg>
+  </defs>
+  <g opacity=".10"><use href="#cup" x="22" y="20"/><use href="#cup" x="102" y="100"/></g>
+</svg>

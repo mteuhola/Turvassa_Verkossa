@@ -147,15 +147,15 @@ export default function PasswordCourse({
   }
 
   if (stage === "reading") {
+    const topicId = mode === "introduction" ? "introduction" : "password-strength";
+    const topic = course.topics.find((item) => item.id === topicId)!;
     const theoryProps = {
       ...textSizeProps,
       course,
       topic: {
-        id: mode === "introduction" ? "introduction" : "password-strength",
+        ...topic,
         kind: "theory" as const,
         title: mode === "introduction" ? "Johdanto" : "Salasanojen ylläpito",
-        description: "",
-        path: `/course/passwords/${mode === "introduction" ? "introduction" : "password-strength"}`,
         content:
           mode === "introduction"
             ? courseIntroductions.passwords

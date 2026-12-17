@@ -18,6 +18,12 @@
   cursor: pointer;
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .toggle {
   background: var(--surface);
   color: var(--text);

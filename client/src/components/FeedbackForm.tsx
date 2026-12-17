@@ -4,7 +4,8 @@ import styles from "./FeedbackForm.module.css";
 
 const MAX_LENGTH = 5000;
 
-export default function FeedbackForm() {
+export default function FeedbackForm({ onResetProgress }: { onResetProgress: () => boolean }) {
+  const [resetMessage, setResetMessage] = useState("");
   const [open, setOpen] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [status, setStatus] = useState<
@@ -42,16 +43,36 @@ export default function FeedbackForm() {
   }
 
   return (
-    <section className={styles.root} aria-label="Palaute">
-      <button
-        type="button"
-        className={styles.toggle}
-        aria-expanded={open}
-        aria-controls="feedback-form"
-        onClick={() => setOpen(!open)}
-      >
-        {open ? "Sulje palautelomake" : "Anna palautetta"}
-      </button>
+    <section className={styles.root} aria-label="Palaute ja edistymisen nollaus">
+      <div className={styles.actions}>
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-expanded={open}
+          aria-controls="feedback-form"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Sulje palautelomake" : "Anna palautetta"}
+        </button>
+        <button
+          type="button"
+          className={styles.toggle}
+          onClick={() => {
+            const confirmed = window.confirm(
+              "Haluatko varmasti nollata tähän selaimeen tallennetun edistymisen? Nollausta ei voi perua.",
+            );
+            if (!confirmed) return;
+            setResetMessage(
+              onResetProgress()
+                ? "Edistyminen ja harjoitussalasana nollattu."
+                : "Edistyminen nollattiin tässä näkymässä, mutta selaimen tallennuksen tyhjennys epäonnistui. Tiedot voivat palautua sivun päivityksessä.",
+            );
+          }}
+        >
+          Nollaa edistyminen
+        </button>
+      </div>
+      <p role="status" className={styles.message}>{resetMessage}</p>
       <form
         id="feedback-form"
         className={styles.form}

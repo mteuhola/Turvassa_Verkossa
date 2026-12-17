@@ -12,15 +12,8 @@
   padding: 40px var(--page-gutter) 32px;
 }
 .hero {
+  container-type: inline-size;
   margin-bottom: 40px;
-}
-.heroHeading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 24px;
-  margin-bottom: 16px;
 }
 .hero h1 {
   margin: 0;
@@ -37,9 +30,9 @@
   color: var(--text-muted);
 }
 .hero p {
+  margin-top: 12px;
   max-width: 65ch;
 }
-.aboutButton,
 .closeButton {
   min-height: 48px;
   max-width: 100%;
@@ -52,18 +45,63 @@
 }
 .heroActions {
   display: grid;
-  gap: 8px;
+  justify-self: end;
+  width: fit-content;
   max-width: 100%;
-  margin-left: auto;
+  margin-inline-start: auto;
+  gap: 8px;
+  align-content: start;
+  margin-block: 20px;
+}
+@media (min-width: 60rem) {
+  .selection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(38%);
+    column-gap: clamp(24px, 4vw, 64px);
+  }
+  .selection > * {
+    grid-column: 1 / -1;
+  }
+  .selection > .hero {
+    grid-column: 1;
+    margin-bottom: 0;
+  }
+  .selection > .heroActions {
+    grid-area: 1 / 2;
+    margin-block: 0;
+  }
+  .selection > section {
+    margin-top: 24px;
+  }
 }
 .aboutButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px 16px;
+  border: 2px solid var(--warm-accent);
+  border-radius: 8px;
   background: var(--surface);
-  color: #513b2a;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.4;
   text-align: center;
   text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
 }
-.aboutButton:hover {
-  background: var(--paper);
+.aboutButton img {
+  width: 1.15em;
+  height: 1.15em;
+}
+.aboutButton:hover,
+.aboutButton:active {
+  background: var(--warm-accent);
+  color: var(--surface);
 }
 .aboutButton:focus-visible,
 .closeButton:focus-visible {
@@ -96,6 +134,15 @@
 }
 .aboutContent p {
   margin: 0;
+}
+.currency {
+  white-space: nowrap;
+}
+.currency img {
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline-start: 0.15em;
+  vertical-align: -0.18em;
 }
 .aboutFooter {
   display: flex;
@@ -149,6 +196,8 @@
   background: var(--course-tint);
 }
 .courseIcon {
+  background-image: var(--course-pattern);
+  background-size: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -232,8 +281,8 @@
     gap: 8px 12px;
   }
   .courseIcon svg {
-    width: 36px;
-    height: 36px;
+    width: 26px;
+    height: 26px;
   }
   .course > :first-child {
     align-self: start;
@@ -256,7 +305,19 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .aboutButton,
   .course {
     transition: none;
   }
+}
+.root[data-golden="true"] {
+  --gold-paper: #f7e5ac;
+  background-color: var(--gold-paper);
+  background-image: url("../../assets/course-patterns/trophy.svg");
+  background-size: 160px 160px;
+}
+.root[data-golden="true"] > :is(.main, .aboutDialog) {
+  --paper: var(--gold-paper);
+  --surface: #fffae9;
+  --border: #d8c28b;
 }

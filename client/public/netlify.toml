@@ -1,4 +1,10 @@
 [[redirects]]
+  from = "/api/store"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/api/*"
   to = "https://turvassa-verkossa-api.onrender.com/api/:splat"
   status = 200

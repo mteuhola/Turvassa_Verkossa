@@ -64,8 +64,8 @@ export default function FeedbackForm({ onResetProgress }: { onResetProgress: () 
             if (!confirmed) return;
             setResetMessage(
               onResetProgress()
-                ? "Edistyminen ja harjoitussalasana nollattu."
-                : "Edistyminen nollattiin tässä näkymässä, mutta selaimen tallennuksen tyhjennys epäonnistui. Tiedot voivat palautua sivun päivityksessä.",
+                ? "Edistyminen nollattu."
+                : "Selaimen tallennuksen tyhjennys epäonnistui. Tiedot voivat palautua sivun päivityksessä.",
             );
           }}
         >

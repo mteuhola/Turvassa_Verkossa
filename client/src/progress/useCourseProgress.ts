@@ -1,3 +1,4 @@
+import { resetVisitorId } from "../visitorId";
 import { resetStoredProgress } from "./resetProgress";
 import { practicePasswordStorageKey } from "./practicePassword";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -108,7 +109,8 @@ export function useCourseProgress() {
     }
     storageAvailable.current = persisted;
     updateProgress(readLearnerProgress(null));
-    return persisted;
+    const visitor = resetVisitorId();
+    return visitor.persisted && persisted;
   }, [updateProgress]);
   const courses = useMemo(
     () => applyProgress(progress.completed),

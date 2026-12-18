@@ -16,11 +16,16 @@ export function getVisitorId(): string {
     // Storage may be disabled. Keep the identifier for this page session.
   }
 
+  return resetVisitorId().id;
+}
+
+export function resetVisitorId() {
   visitorId = crypto.randomUUID();
   try {
     localStorage.setItem(STORAGE_KEY, visitorId);
+    return { id: visitorId, persisted: true };
   } catch {
     // The site remains usable without persistent browser storage.
+    return { id: visitorId, persisted: false };
   }
-  return visitorId;
 }

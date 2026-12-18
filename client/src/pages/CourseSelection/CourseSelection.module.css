@@ -109,7 +109,7 @@
   outline-offset: 3px;
 }
 .aboutDialog {
-  width: min(56rem, calc(100% - 32px));
+  width: min(70rem, calc(100% - 32px));
   max-height: calc(100dvh - 32px);
   padding: 0;
   border: 1px solid var(--border);

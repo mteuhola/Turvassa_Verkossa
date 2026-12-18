@@ -61,8 +61,8 @@ export default function CourseSelection({
         <header className={styles.hero}>
           <h1>Tervetuloa oppimaan!</h1>
           <p>
-            Täällä voit harjoitella turvallista verkon käyttöä. Voit edetä omaan
-            tahtiisi. Muistathan sulkea välilehden lopettaessasi.
+            Täällä voit harjoitella turvallista verkon käyttöä. Voit valita haluamasi kurssin ja
+            edetä omaan tahtiisi. Muistathan sulkea välilehden lopettaessasi.
           </p>
         </header>
         <section aria-labelledby="courses-title">
@@ -143,27 +143,34 @@ export default function CourseSelection({
           <p id="about-site-description">
             Tämä sivusto on osa tietotekniikan diplomityötä, jossa arvioidaan
             pelillistetyn oppimisympäristön vaikutusta tietoturvataitojen
-            oppimiseen.
+            oppimiseen. Sivusto ei kysy henkilökohtaisia tietojasi, eikä sinun tarvitse luoda käyttäjätiliä.
             <br />
             <br />
-            Sivuston on tarkoitus tarjota käyttäjilleen hyödyllistä ja opettavaa
-            sisältöä, joten palautteen antaminen on arvostettua! Palautetta on
-            mahdollista antaa päävalikon alareunasta{" "}
-            <strong>Anna palautetta</strong> -painikkeen kautta. 
-            Jos haluat aloittaa kokonaan alusta, voit painaa alareunan{" "}
+            Sivustolla on kolme kurssia, jotka voit suorittaa haluamassasi järjestyksessä ja omaan tahtiisi.
+            Voit säätää tekstin kokoa yläreunan <strong>Tekstin koko</strong> -painikkeella.
+            <br />
+            <br />
+            Tehtävien suorittamisesta saat {" "}
+            <span className={styles.currency}>KyberKolikoita<img src={coin} alt="" /></span>. Niillä voit
+            hankkia pieniä puuhatehtäviä <strong>Kolikkokauppa</strong>-sivulta. 
+            Kolikoita ansaitaan ainoastaan tehtäviä suorittamalla. Sivustolla ei voi käyttää oikeaa rahaa, 
+            ja Kolikkokaupan käyttö on täysin vapaaehtoista.
+            <br />
+            <br />
+            Muita päävalikon toimintoja:
+            <br />
+            - Saat nämä ohjeet uudelleen näkyviin 
+            {" "}<strong>Mikä tämä sivusto on?</strong> -painikkeella.
+            <br />
+            - Kurssien tiivistelmän voi avata
+            {" "}<strong>Avaa kurssien tiivistelmä</strong> -painikkeella.
+            <br />
+            - Jos haluat aloittaa kokonaan alusta, paina alareunan{" "}
             <strong>Nollaa edistyminen</strong> -painiketta.
             <br />
-            <br />
-            Sivusto ei kysy henkilökohtaisia tietojasi, eikä tänne tarvitse
-            luoda käyttäjää edetäkseen tehtävissä. Palautetta hyödynnetään
-            sisällön parantamisessa ja diplomityön aineistona. Tämän tekstilaatikon
-            saat uudelleen näkyviin <strong>Mikä tämä sivusto on?</strong> -painikkeella.
-            <br />
-            <br />
-            Tehtävien suorittamisesta saat opetusympäristön sisäisiä{" "}
-            <span className={styles.currency}>KyberKolikoita<img src={coin} alt="" /></span>. Niillä voit
-            "ostaa" lisää tehtäviä sekä sivuston koristeita päävalikon <strong>Kolikkokauppa</strong>-sivulta. 
-            Kolikoita voi ansaita ainoastaan tehtävistä, eikä niihin voi käyttää oikeaa rahaa.
+            - Voit antaa palautetta alareunan{" "}
+            <strong>Anna palautetta</strong> -painikkeella. Palautetta hyödynnetään
+            sivuston kehittämisessä ja diplomityön aineistona.
             <br />
             <br />
             Mukavia oppimishetkiä sivuston parissa!

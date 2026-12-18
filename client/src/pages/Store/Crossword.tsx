@@ -24,7 +24,7 @@ const clues = [
     word: "LINKKI",
     row: 3,
     col: 3,
-    clue: "Sitä painamalla siirryt toiselle verkkosivulle.",
+    clue: "Tällaista painamalla siirryt toiselle verkkosivulle.",
   },
   {
     number: 4,
@@ -54,7 +54,7 @@ const clues = [
     row: 0,
     col: 8,
     down: true,
-    clue: "Tällaiselle kirjaudut salasanalla",
+    clue: "Tällaiselle kirjaudut yleensä salasanalla ja käyttäjätunnuksella",
   },
   {
     number: 8,
@@ -74,12 +74,12 @@ export default function Crossword() {
   const current = clues.find((clue) => clue.number === active)!;
   const cells = Array.from({ length: gridSize ** 2 }, () => ({
     used: false,
-    number: 0,
+    numbers: [] as number[],
     letter: "",
   }));
   for (const clue of clues) {
     const start = clue.row * gridSize + clue.col;
-    cells[start].number = clue.number;
+    cells[start].numbers.push(clue.number);
     Array.from(clue.word).forEach((letter, i) => {
       const cell = cells[start + i * (clue.down ? gridSize : 1)];
       cell.used = true;
@@ -104,7 +104,9 @@ export default function Crossword() {
       >
         {cells.map((cell, i) => (
           <span key={i} className={cell.used ? styles.square : undefined}>
-            {cell.number > 0 && <small>{cell.number}</small>}
+            {cell.numbers.length > 0 && (
+              <small>{cell.numbers.sort((a, b) => a - b).join(", ")}</small>
+            )}
             {cell.letter}
           </span>
         ))}

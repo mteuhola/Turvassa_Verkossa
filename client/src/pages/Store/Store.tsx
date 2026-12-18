@@ -70,8 +70,8 @@ export default function Store({
           <h1>{active ? puzzles[active] : "Kolikkokauppa"}</h1>
           {!active && purchases.length < 2 && (
             <p>
-              Valitse kumpi tahansa lisätehtävä ensin. Ensimmäinen ostamasi tehtävä maksaa 50
-              kolikkoa ja toinen 100. Voit pelata ostettua harjoitusta uudelleen.
+              Valitse kumpi tahansa lisätehtävä ensin. Ensimmäinen hankkimasi tehtävä maksaa 50
+              kolikkoa ja toinen 100. Voit pelata hankittuja tehtäviä uudelleen.
             </p>
           )}
         </header>
@@ -97,7 +97,7 @@ export default function Store({
                     to={`?puzzle=${id}`}
                     aria-label={`Avaa ${puzzles[id].toLowerCase()}`}
                   >
-                    Avaa harjoitus
+                    Avaa tehtävä
                   </Link>
                 ) : (
                   <div>

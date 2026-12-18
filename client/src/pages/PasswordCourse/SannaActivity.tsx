@@ -160,7 +160,7 @@ export default function SannaActivity({
             />
           </div>
           <p>
-            Sanna on kuvitteellinen harjoituskaverisi. Tehtäväsi on auttaa häntä
+            Sanna on kuvitteellinen harjoituskaverisi. Sinun tehtäväsi on auttaa häntä
             salasanoihin liittyvissä huolissa.
           </p>
         </div>
@@ -180,7 +180,7 @@ export default function SannaActivity({
                 kaikkialla, koska se on helppo muistaa. Alan kuitenkin epäillä,
                 että se on liian helppo arvata. Haluaisin vaihtaa jokaiselle
                 palvelulle oman salasanan, mutten oikein tiedä miten se
-                kannattaa tehdä. Auttaisitko minua?”
+                kannattaa tehdä. Voisitko sinä auttaa minua?”
               </p>
               <ul className={own.accounts}>
                 {sannaAccounts.map((item) => (
@@ -191,14 +191,12 @@ export default function SannaActivity({
                 ))}
               </ul>
               <p>
-                Vaihda Sannan salasanat yksi kerrallaan ja säilytä ne
+                <strong>Tehtävän tavoite:</strong> Vaihda Sannan salasanat yksi kerrallaan ja tallenna ne
                 salasanojen hallintaohjelmaan. Auta lopuksi Sannaa kirjautumaan
                 yhteen palveluista.
-              </p>
-              <p className={styles.small}>
-                Käytä vain keksittyjä salasanoja, joita et käytä muualla. Sannan
-                tiedot säilyvät vain tämän harjoituskerran ajan. Oma aiemmin
-                tallentamasi harjoitussalasana pysyy erillään.
+                <br/>
+                <strong>Oppimistavoite:</strong> Salasanojen hallintaohjelman käytön harjoittelu, salasanojen luominen
+                ja tallentaminen hallintaohjelman avulla.
               </p>
               {isComplete && (
                 <p>
@@ -225,7 +223,7 @@ export default function SannaActivity({
                 Miten Sannaa kannattaa auttaa?
               </h2>
               <p>
-                ”Otin käyttöön salasanojen hallintaohjelman, mutten oikein osaa
+                ”Otin ystäväni suosituksesta käyttöön salasanojen hallintaohjelman, mutten oikein osaa
                 käyttää sitä vielä. Miten sen kanssa kannattaa toimia?”
               </p>
               <form

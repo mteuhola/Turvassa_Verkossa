@@ -40,7 +40,7 @@ const courseCatalog: CourseCatalogEntry[] = [
       id: "help-sanna",
       title: "Auta Sannaa",
       description:
-        "Sanna tarvitsee apuasi salasanojen vaihtamisessa ja salasanojen hallintaohjelman kanssa.",
+        "Sanna tarvitsee sinun apuasi salasanojen vaihtamisessa ja salasanojen hallintaohjelman kanssa.",
     },
     topics: [
       {
@@ -90,7 +90,7 @@ const courseCatalog: CourseCatalogEntry[] = [
       id: "help-raija",
       title: "Auta Raijaa",
       description:
-        "Auta ensin Raijaa tukemaan Simoa sijoitushuijauksen jälkeen. Auttakaa sitten yhdessä Raijaa ottamaan seuraavat askeleet.",
+        "Kuuntele Raijaa ja Simoa huijauksen kohteiksi joutumisen jälkeen, ja auta heitä hoitamaan tarvittavia asioita.",
     },
     topics: [
       {

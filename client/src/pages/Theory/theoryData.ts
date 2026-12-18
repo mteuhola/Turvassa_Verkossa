@@ -64,7 +64,7 @@ export const courseIntroductions: Record<string, TheoryContent> = {
         heading: "Mistä huijausviestin voi tunnistaa?",
         paragraphs: [
           "Huijari saattaa yrittää saada sinut kiirehtimään. Viestissä voidaan esimerkiksi väittää, että tilisi suljetaan pian tai heti, ellet toimi viestin ohjeiden mukaan.",
-          "Viesti voi muistuttaa paketin saapumisilmoitusta tai läheisen avunpyyntöä. Tuttu ja ajankohtainen aihe saa sen helposti tuntumaan aidolta.",
+          "Tuttu ja ajankohtainen aihe voi saada huijausviestin tuntumaan aidolta. Viesti voi muistuttaa esimerkiksi paketin saapumisilmoitusta tai läheisen avunpyyntöä. ",
           "Tekoälyn avulla huijarit voivat kirjoittaa sujuvia viestejä ja luoda aidolta näyttäviä verkkosivuja. Huijausta ei siis voi enää tunnistaa kirjoitusvirheistä yhtä helposti kuin ennen. Mieti myös, mitä viestissä pyydetään tekemään.",
         ],
       },

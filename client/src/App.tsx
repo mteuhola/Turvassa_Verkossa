@@ -8,7 +8,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { topicCourses } from "./pages/TopicSelection/topicCourses";
+import { legacyPaths, topicCourses } from "./pages/TopicSelection/topicCourses";
 import CourseSelection from "./pages/CourseSelection/CourseSelection";
 import Store from "./pages/Store/Store";
 import { useTextSize } from "./useTextSize";
@@ -23,23 +23,6 @@ const PasswordCourse = lazy(
 const PhishingLesson = lazy(
   () => import("./pages/PhishingCourse/PhishingLesson"),
 );
-
-function LegacyFinancialRoute() {
-  const location = useLocation();
-  return (
-    <Navigate
-      replace
-      to={
-        location.pathname.replace(
-          "/course/romance-fraud",
-          "/course/financial-fraud",
-        ) +
-        location.search +
-        location.hash
-      }
-    />
-  );
-}
 
 const InvestmentActivity = lazy(
   () => import("./pages/FinancialFraud/InvestmentActivity"),
@@ -62,22 +45,37 @@ const KaarloActivity = lazy(
 );
 
 const activityRoutes = [
-  { path: "/course/financial-fraud/help-raija", Component: RaijaActivity },
-  { path: "/course/financial-fraud/theory", Component: RomanceActivity },
   {
-    path: "/course/financial-fraud/investment-offers",
+    path: "/kurssi/sijoitus-ja-romanssihuijaukset/auta-raijaa",
+    Component: RaijaActivity,
+  },
+  {
+    path: "/kurssi/sijoitus-ja-romanssihuijaukset/romanssihuijaukset",
+    Component: RomanceActivity,
+  },
+  {
+    path: "/kurssi/sijoitus-ja-romanssihuijaukset/sijoitushuijaukset",
     Component: InvestmentActivity,
   },
-  { path: "/course/passwords/password-strength", Component: PasswordCourse },
-  { path: "/course/passwords/help-sanna", Component: SannaActivity },
-  { path: "/course/phishing/help-kaarlo", Component: KaarloActivity },
+  {
+    path: "/kurssi/salasanat/salasanojen-muistaminen",
+    Component: PasswordCourse,
+  },
+  { path: "/kurssi/salasanat/auta-sannaa", Component: SannaActivity },
+  { path: "/kurssi/tietojenkalastelu/auta-kaarloa", Component: KaarloActivity },
 ];
 
-const phishingModes = ["introduction", "safe-responses"] as const;
+const phishingModes = [
+  { mode: "introduction", path: "/kurssi/tietojenkalastelu/johdanto" },
+  {
+    mode: "safe-responses",
+    path: "/kurssi/tietojenkalastelu/turvallinen-toiminta",
+  },
+] as const;
 const activityPaths = new Set([
   ...activityRoutes.map(({ path }) => path),
-  "/course/passwords/introduction",
-  ...phishingModes.map((mode) => `/course/phishing/${mode}`),
+  "/kurssi/salasanat/johdanto",
+  ...phishingModes.map(({ path }) => path),
 ]);
 
 function RouteTitle() {
@@ -88,7 +86,9 @@ function RouteTitle() {
       matchPath({ path, end: false }, pathname),
     );
     const topic = course?.topics.find(({ path }) => matchPath(path, pathname));
-    const pageTitle = matchPath("/api/store", pathname) ? "Kolikkokauppa" : topic?.title;
+    const pageTitle = matchPath("/kauppa", pathname)
+      ? "Kolikkokauppa"
+      : topic?.title;
     document.title = [pageTitle, course?.title, "Turvassa Verkossa"]
       .filter(Boolean)
       .join(" | ");
@@ -131,6 +131,7 @@ function LearningRoutes({
 }: ReturnType<typeof useCourseProgress> & {
   textSizeProps: ReturnType<typeof useTextSize>;
 }) {
+  const { search, hash } = useLocation();
   const [earnedCoins, setEarnedCoins] = useState(0);
   const progressProps = (path: string) => {
     const topic = courses
@@ -146,7 +147,26 @@ function LearningRoutes({
     <CourseAccess courses={courses} earnedCoins={earnedCoins} balance={balance}>
       <RouteTitle />
       <Routes>
-        <Route path="/api/store" element={<Store {...textSizeProps} balance={balance} purchases={purchases} buyPuzzle={buyPuzzle} gold={gold} changeGold={changeGold} />} />
+        {Array.from(legacyPaths, ([from, pathname]) => (
+          <Route
+            key={from}
+            path={from}
+            element={<Navigate replace to={{ pathname, search, hash }} />}
+          />
+        ))}
+        <Route
+          path="/kauppa"
+          element={
+            <Store
+              {...textSizeProps}
+              balance={balance}
+              purchases={purchases}
+              buyPuzzle={buyPuzzle}
+              gold={gold}
+              changeGold={changeGold}
+            />
+          }
+        />
         {activityRoutes.map(({ path, Component }) => (
           <Route
             key={path}
@@ -163,10 +183,6 @@ function LearningRoutes({
           />
         ))}
         <Route
-          path="/course/romance-fraud/*"
-          element={<LegacyFinancialRoute />}
-        />
-        <Route
           path="/"
           element={
             <CourseSelection
@@ -178,43 +194,29 @@ function LearningRoutes({
           }
         />
         <Route
-          path="/course/passwords/introduction"
+          path="/kurssi/salasanat/johdanto"
           element={
             <Suspense fallback={<p role="status">Ladataan aihetta…</p>}>
               <PasswordCourse
                 key="password-introduction"
                 mode="introduction"
                 {...textSizeProps}
-                {...progressProps("/course/passwords/introduction")}
+                {...progressProps("/kurssi/salasanat/johdanto")}
               />
             </Suspense>
           }
         />
-        <Route
-          path="/course/passwords/theory"
-          element={
-            <Navigate replace to="/course/passwords/password-strength" />
-          }
-        />
-        <Route
-          path="/course/phishing/suspicious-email"
-          element={<Navigate replace to="/course/phishing/introduction" />}
-        />
-        <Route
-          path="/course/phishing/theory"
-          element={<Navigate replace to="/course/phishing/safe-responses" />}
-        />
-        {phishingModes.map((mode) => (
+        {phishingModes.map(({ mode, path }) => (
           <Route
             key={mode}
-            path={`/course/phishing/${mode}`}
+            path={path}
             element={
               <Suspense fallback={<p role="status">Ladataan harjoitusta…</p>}>
                 <PhishingLesson
                   key={mode}
                   mode={mode}
                   {...textSizeProps}
-                  {...progressProps(`/course/phishing/${mode}`)}
+                  {...progressProps(path)}
                 />
               </Suspense>
             }
@@ -251,7 +253,7 @@ function LearningRoutes({
         {courses.map((course) => (
           <Route
             key={`${course.id}-quiz`}
-            path={`${course.path}/quiz`}
+            path={`${course.path}/tietovisa`}
             element={
               <Suspense fallback={<p role="status">Ladataan tietovisaa…</p>}>
                 <Quiz
@@ -259,7 +261,7 @@ function LearningRoutes({
                   course={course}
                   quiz={courseQuizzes[course.id]}
                   {...textSizeProps}
-                  {...progressProps(`${course.path}/quiz`)}
+                  {...progressProps(`${course.path}/tietovisa`)}
                 />
               </Suspense>
             }

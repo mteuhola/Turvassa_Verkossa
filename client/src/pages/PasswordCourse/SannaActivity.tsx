@@ -145,7 +145,7 @@ export default function SannaActivity({
     <div className={styles.root} data-course="passwords">
       <Navbar
         {...textSizeProps}
-        backTo="/course/passwords"
+        backTo="/kurssi/salasanat"
         backLabel="Takaisin aiheisiin"
       />
       <CourseBook className={styles.main}>
@@ -652,7 +652,7 @@ export default function SannaActivity({
               <div className={styles.actions}>
                 <Link
                   className={styles.primaryLink}
-                  to="/course/passwords/quiz"
+                  to="/kurssi/salasanat/tietovisa"
                 >
                   Jatka tietovisaan
                 </Link>

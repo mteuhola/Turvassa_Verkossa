@@ -25,7 +25,9 @@ export interface TopicCourse {
 
 type CourseCatalogEntry = TopicCourse & {
   introductionDescription: string;
-  helpActivity: Pick<CourseTopic, "id" | "title" | "description">;
+  helpActivity: Pick<CourseTopic, "id" | "title" | "description"> & {
+    slug: string;
+  };
 };
 
 const courseCatalog: CourseCatalogEntry[] = [
@@ -33,11 +35,12 @@ const courseCatalog: CourseCatalogEntry[] = [
     id: "passwords",
     isComplete: false,
     title: "Salasanojen turvallisuus",
-    path: "/course/passwords",
+    path: "/kurssi/salasanat",
     introductionDescription:
       "Lue, millainen on hyvä salasana, ja tutki esimerkkisalasanoja.",
     helpActivity: {
       id: "help-sanna",
+      slug: "auta-sannaa",
       title: "Auta Sannaa",
       description:
         "Sanna tarvitsee sinun apuasi salasanojen vaihtamisessa ja salasanojen hallintaohjelman kanssa.",
@@ -47,9 +50,9 @@ const courseCatalog: CourseCatalogEntry[] = [
         id: "password-strength",
         coins: 10,
         isComplete: false,
-        title: "Kuinka kaikki salasanat voi muistaa?",
+        title: "Salasanojen muistaminen",
         description: "Opi keinoja salasanojen muistamiseen. ",
-        path: "/course/passwords/password-strength",
+        path: "/kurssi/salasanat/salasanojen-muistaminen",
       },
     ],
   },
@@ -57,11 +60,12 @@ const courseCatalog: CourseCatalogEntry[] = [
     id: "phishing",
     isComplete: false,
     title: "Vaaralliset viestit",
-    path: "/course/phishing",
+    path: "/kurssi/tietojenkalastelu",
     introductionDescription:
       "Lue tietojenkalastelusta ja huijausviestien varoitusmerkeistä. Etsi huijauksen merkkejä esimerkkiviestistä.",
     helpActivity: {
       id: "help-kaarlo",
+      slug: "auta-kaarloa",
       title: "Auta Kaarloa",
       description:
         "Arvioi Kaarlon saamia outoja sähköposteja ja selvitä, mikä johti näiden viestien saapumiseen.",
@@ -75,7 +79,7 @@ const courseCatalog: CourseCatalogEntry[] = [
         title: "Kuinka toimia epäilyttävän viestin kanssa?",
         description:
           "Lue, mitä tehdä, kun saat huijausviestin, ja miten toimia, jos huijaus on jo tapahtunut. Harjoittele viestien aitouden tarkistamista.",
-        path: "/course/phishing/safe-responses",
+        path: "/kurssi/tietojenkalastelu/turvallinen-toiminta",
       },
     ],
   },
@@ -83,11 +87,12 @@ const courseCatalog: CourseCatalogEntry[] = [
     id: "financial-fraud",
     isComplete: false,
     title: "Liian hyvää ollakseen totta",
-    path: "/course/financial-fraud",
+    path: "/kurssi/sijoitus-ja-romanssihuijaukset",
     introductionDescription:
       "Tutustu kurssin aiheeseen ja siihen, mitä pääset harjoittelemaan.",
     helpActivity: {
       id: "help-raija",
+      slug: "auta-raijaa",
       title: "Auta Raijaa",
       description:
         "Kuuntele Raijaa ja Simoa huijauksen kohteiksi joutumisen jälkeen, ja auta heitä hoitamaan tarvittavia asioita.",
@@ -100,7 +105,7 @@ const courseCatalog: CourseCatalogEntry[] = [
         isComplete: false,
         title: "Sijoitushuijaukset",
         description: "Opi sijoitushuijauksista ja pohdi sijoitustarjousta.",
-        path: "/course/financial-fraud/investment-offers",
+        path: "/kurssi/sijoitus-ja-romanssihuijaukset/sijoitushuijaukset",
       },
     ],
   },
@@ -108,7 +113,11 @@ const courseCatalog: CourseCatalogEntry[] = [
 
 // Introductions and quizzes count toward progress just like activities.
 export const topicCourses: TopicCourse[] = courseCatalog.map(
-  ({ introductionDescription, helpActivity, ...course }) => ({
+  ({
+    introductionDescription,
+    helpActivity: { slug, ...helpActivity },
+    ...course
+  }) => ({
     ...course,
     topics: [
       {
@@ -118,7 +127,7 @@ export const topicCourses: TopicCourse[] = courseCatalog.map(
         isComplete: false,
         title: "Johdanto",
         description: introductionDescription,
-        path: `${course.path}/introduction`,
+        path: `${course.path}/johdanto`,
         content: courseIntroductions[course.id],
       },
       ...course.topics,
@@ -133,7 +142,7 @@ export const topicCourses: TopicCourse[] = courseCatalog.map(
               title: "Romanssihuijaukset",
               description:
                 "Lue romanssihuijauksista ja etsi varoitusmerkkejä viesteistä.",
-              path: `${course.path}/theory`,
+              path: `${course.path}/romanssihuijaukset`,
             },
           ]),
       {
@@ -141,7 +150,7 @@ export const topicCourses: TopicCourse[] = courseCatalog.map(
         coins: 20,
         kind: "activity",
         isComplete: false,
-        path: `${course.path}/${helpActivity.id}`,
+        path: `${course.path}/${slug}`,
       },
       {
         id: "quiz",
@@ -151,8 +160,29 @@ export const topicCourses: TopicCourse[] = courseCatalog.map(
         title: "Kurssin tietovisa",
         description:
           "Kokeile, mitä olet oppinut. Saat vastauksista palautetta ja voit yrittää uudelleen.",
-        path: `${course.path}/quiz`,
+        path: `${course.path}/tietovisa`,
       },
     ],
   }),
 );
+
+// Older bookmarks and saved progress used the course and topic IDs as URL segments.
+export const legacyPaths = new Map<string, string>([
+  ["/api/store", "/kauppa"],
+  ["/course/passwords/theory", "/kurssi/salasanat/salasanojen-muistaminen"],
+  ["/course/phishing/theory", "/kurssi/tietojenkalastelu/turvallinen-toiminta"],
+  ["/course/phishing/suspicious-email", "/kurssi/tietojenkalastelu/johdanto"],
+]);
+
+for (const course of topicCourses) {
+  const ids =
+    course.id === "financial-fraud"
+      ? [course.id, "romance-fraud"]
+      : [course.id];
+  for (const id of ids) {
+    legacyPaths.set(`/course/${id}`, course.path);
+    for (const topic of course.topics) {
+      legacyPaths.set(`/course/${id}/${topic.id}`, topic.path);
+    }
+  }
+}

@@ -71,7 +71,7 @@ export default function PhishingLesson({
     <div className={styles.root} data-course="phishing">
       <Navbar
         {...textSizeProps}
-        backTo="/course/phishing"
+        backTo="/kurssi/tietojenkalastelu"
         backLabel="Takaisin aiheisiin"
       />
       <CourseBook className={`${styles.main} ${styles.responsePractice}`}>

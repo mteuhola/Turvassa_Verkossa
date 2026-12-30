@@ -121,6 +121,9 @@ function TheoryPages({
           ))}
         </div>
         <footer className={styles.continue}>
+          <span className={styles.pageCount} role="status" aria-live="polite">
+            Sivu {pageIndex + 1} / {Math.max(1, pages.length)}
+          </span>
           <div
             className={styles.pageNavigation}
             role="group"
@@ -136,6 +139,7 @@ function TheoryPages({
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M19 12H5m7-7-7 7 7 7" />
               </svg>
+              Edellinen
             </button>
             <button
               type="button"
@@ -144,13 +148,11 @@ function TheoryPages({
               aria-disabled={isLastPage}
               onClick={() => changePage(pageIndex + 1)}
             >
+              Seuraava
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14m-7-7 7 7-7 7" />
               </svg>
             </button>
-            <span className={styles.pageCount} role="status" aria-live="polite">
-              Sivu {pageIndex + 1} / {Math.max(1, pages.length)}
-            </span>
           </div>
           <button type="button" disabled={!isLastPage} onClick={continueCourse}>
             {continuation?.label ?? "Valmis"}

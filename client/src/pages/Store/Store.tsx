@@ -62,7 +62,7 @@ export default function Store({
     <div className={page.root}>
       <Navbar
         {...textSizeProps}
-        backTo={active ? "/api/store" : "/"}
+        backTo={active ? "/kauppa" : "/"}
         backLabel={active ? "Takaisin kauppaan" : "Takaisin kursseihin"}
       />
       <main className={`${page.main} ${styles.main}`} data-puzzle={active}>
@@ -107,7 +107,7 @@ export default function Store({
                       onClick={() => void buy(id)}
                       aria-label={`Osta ${puzzles[id].toLowerCase()}, ${price} kyberkolikkoa`}
                     >
-                      Osta · {price}{" "}
+                      Vaihda kolikoilla · {price}{" "}
                       <img src={coin} alt="" width="24" height="24" />
                     </button>
                     {balance < price && (
@@ -127,7 +127,7 @@ export default function Store({
                 </div>
                 <div>
                   <button className={styles.button} disabled={pending || (gold === "unowned" && balance < goldPrice)} onClick={() => void updateGold()}>
-                    {gold === "unowned" ? <>Osta · {goldPrice} <img src={coin} alt="kyberkolikkoa" width="24" height="24" /></> :
+                    {gold === "unowned" ? <>Vaihda kolikoilla · {goldPrice} <img src={coin} alt="kyberkolikkoa" width="24" height="24" /></> :
                       gold === "on" ? "Poista käytöstä" : "Ota käyttöön"}
                   </button>
                   {gold === "unowned" && balance < goldPrice && <p className={styles.shortfall}>Tarvitset vielä {goldPrice - balance} kolikkoa.</p>}

@@ -92,7 +92,7 @@ export const kaarloEmails = [
     },
     suspicious: true,
     explanation:
-      "Tämäkin viesti on epäilyttävä, vaikka kieli on sujuvaa, Kaarlo odottaa tilausta, ja viestin lähettäjä on kirjoittanut Kaarlon nimen. Lähettäjän ja linkin kohteessa lukee lukut0ukka-kauppa.fi eikä kaupan lukutoukka.fi. Korttitietojen pyytäminen ja toimituksen keskeyttämisellä painostaminen ovat lisäsyitä tarkistaa asia kaupan tutun sivuston kautta.",
+      "Tämäkin viesti on epäilyttävä, vaikka kieli on sujuvaa, Kaarlo odottaa tilausta, ja viestin lähettäjä on kirjoittanut Kaarlon nimen. Lähettäjän osoitteessa lukee lukut0ukka-kauppa.fi. Linkin tekstissä näkyy kaupan tuttu osoite lukutoukka.fi, mutta linkki vie sivustolle omituinen-osoite.netlify.app. Korttitietojen pyytäminen ja toimituksen keskeyttämisellä painostaminen ovat lisäsyitä tarkistaa asia kaupan tutun sivuston kautta.",
     response:
       "Kaarlo: Melkein uskoin jo, sillä viestin lähettäjä tuntui tietävän nimeni. Tarkistan tilaukseni avaamalla itse tuntemani kaupan sivuston.",
   },

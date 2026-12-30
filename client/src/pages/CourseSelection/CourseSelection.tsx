@@ -124,7 +124,7 @@ export default function CourseSelection({
           <a className={styles.aboutButton} href="/kurssien-tiivistelma.pdf">
             Avaa kurssien tiivistelmä (PDF)
           </a>
-          <Link className={styles.aboutButton} to="/api/store">
+          <Link className={styles.aboutButton} to="/kauppa">
             <img src={coin} alt="" width="24" height="24" />
             Kolikkokauppa
           </Link>
@@ -141,9 +141,9 @@ export default function CourseSelection({
         <div className={styles.aboutContent}>
           <h2 id="about-site-title">Mikä tämä sivusto on?</h2>
           <p id="about-site-description">
-            Tämä sivusto on osa tietotekniikan diplomityötä, jossa arvioidaan
-            pelillistetyn oppimisympäristön vaikutusta tietoturvataitojen
-            oppimiseen. Sivusto ei kysy henkilökohtaisia tietojasi, eikä sinun tarvitse luoda käyttäjätiliä.
+            Tämä sivusto on osa tietotekniikan diplomityötä, jossa arvioidaan pelillistetyn oppimisympäristön vaikutusta 
+            tietoturvataitojen oppimiseen. Sivusto on toteutettu yhteistyössä SeniorSurfin kanssa.
+            Sivusto ei kysy henkilökohtaisia tietojasi, eikä sinun tarvitse luoda käyttäjätiliä.
             <br />
             <br />
             Sivustolla on kolme kurssia, jotka voit suorittaa haluamassasi järjestyksessä ja omaan tahtiisi.

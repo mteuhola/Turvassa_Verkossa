@@ -9,6 +9,7 @@ import type { TextSizeProps } from "../../components/TextSizeControl";
 import { clues, emailParts } from "./phishingEmail";
 import styles from "./PhishingCourse.module.css";
 import ClueExplanation from "./ClueExplanation";
+import InspectableLink from "./InspectableLink";
 
 export default function PhishingCourse({
   isComplete,
@@ -64,25 +65,15 @@ export default function PhishingCourse({
           {linkText ? (
             <>
               {prompt}
-              <span title={destination} className={styles.emailLink}>
-                {linkText}
-              </span>
-              <button
-                type="button"
-                className={styles.inspectDestination}
-                aria-expanded={visibleDestination === id}
-                aria-controls={`destination-${id}`}
-                onClick={() =>
+              <InspectableLink
+                id={id}
+                text={linkText}
+                destination={destination}
+                expanded={visibleDestination === id}
+                onToggle={() =>
                   setVisibleDestination(visibleDestination === id ? null : id)
                 }
-              >
-                {visibleDestination === id
-                  ? "Piilota linkin osoite"
-                  : "Näytä linkin osoite"}
-              </button>
-              <span id={`destination-${id}`} hidden={visibleDestination !== id}>
-                Osoite: {destination}
-              </span>
+              />
             </>
           ) : (
             part.text
@@ -107,7 +98,7 @@ export default function PhishingCourse({
     <div className={styles.root} data-course="phishing">
       <Navbar
         {...textSizeProps}
-        backTo="/course/phishing"
+        backTo="/kurssi/tietojenkalastelu"
         backLabel="Takaisin aiheisiin"
       />
       <CourseBook className={styles.main}>

@@ -83,7 +83,7 @@ function RomanceActivity({
     <div className={shared.root} data-course="financial-fraud">
       <Navbar
         {...textSizeProps}
-        backTo="/course/financial-fraud"
+        backTo="/kurssi/sijoitus-ja-romanssihuijaukset"
         backLabel="Takaisin aiheisiin"
       />
       <CourseBook className={shared.main}>
@@ -119,7 +119,7 @@ function RomanceActivity({
             <TopicCompletionProgress />
             <Link
               className={shared.continueLink}
-              to="/course/financial-fraud/help-raija"
+              to="/kurssi/sijoitus-ja-romanssihuijaukset/auta-raijaa"
             >
               Jatka: Auta Raijaa →
             </Link>

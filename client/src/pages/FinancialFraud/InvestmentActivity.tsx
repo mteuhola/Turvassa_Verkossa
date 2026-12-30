@@ -171,7 +171,7 @@ function InvestmentActivity({
     <div className={styles.root} data-course="financial-fraud">
       <Navbar
         {...textSizeProps}
-        backTo="/course/financial-fraud"
+        backTo="/kurssi/sijoitus-ja-romanssihuijaukset"
         backLabel="Takaisin aiheisiin"
       />
       <CourseBook className={styles.main}>
@@ -205,7 +205,7 @@ function InvestmentActivity({
             </p>
             <Link
               className={styles.continueLink}
-              to="/course/financial-fraud/theory"
+              to="/kurssi/sijoitus-ja-romanssihuijaukset/romanssihuijaukset"
             >
               Jatka romanssihuijauksiin →
             </Link>

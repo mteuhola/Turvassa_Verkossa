@@ -1,4 +1,5 @@
 import {
+  legacyPaths,
   topicCourses,
   type TopicCourse,
 } from "../pages/TopicSelection/topicCourses.ts";
@@ -41,12 +42,7 @@ export function parseProgress(stored: string | null): string[] {
     const completed = new Set<string>();
     for (const value of parsed) {
       if (typeof value !== "string") continue;
-      const path = value
-        .replace(/^\/course\/romance-fraud(?=\/|$)/, "/course/financial-fraud")
-        .replace(
-          /^\/course\/phishing\/suspicious-email$/,
-          "/course/phishing/introduction",
-        );
+      const path = legacyPaths.get(value) ?? value;
       if (topicPaths.has(path)) completed.add(path);
     }
     return [...completed];

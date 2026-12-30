@@ -51,7 +51,7 @@ export default function SafeActionSequence({
         <div className={styles.actions}>
           <Link
             className={`${styles.action} ${styles.primaryAction}`}
-            to="/course/phishing/help-kaarlo"
+            to="/kurssi/tietojenkalastelu/auta-kaarloa"
           >
             Jatka: Auta Kaarloa
           </Link>

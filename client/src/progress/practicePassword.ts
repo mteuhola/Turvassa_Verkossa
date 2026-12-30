@@ -1,6 +1,6 @@
 export const practicePasswordStorageKey =
   "turvassa-verkossa-practice-password-v1";
-export const passwordTopicPath = "/course/passwords/password-strength";
+export const passwordTopicPath = "/kurssi/salasanat/salasanojen-muistaminen";
 
 interface PracticePasswordRecord {
   version: 1;

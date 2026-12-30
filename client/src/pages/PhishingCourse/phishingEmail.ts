@@ -6,7 +6,7 @@ export const emailParts = [
     suspicious: true,
     title: "Lähettäjän osoite",
     explanation:
-      "Näyttönimi voi olla mikä tahansa. Lähettäjän nimi tonttup4nkki.aasiakas eroaa harjoituksen pankin osoitteesta tonttupankki.asiakas. Myöskään tutulta näyttävä lähettäjä ei yksin takaa aitoutta.",
+      "Näyttönimi voi olla mikä tahansa. Lähettäjän osoitteen loppuosa tonttup4nkki.aasiakas eroaa harjoituksen pankin osoitteesta tonttupankki.asiakas. Myöskään tutulta näyttävä lähettäjä ei yksin takaa aitoutta.",
     hint: "Vertaa lähettäjän @-merkin jälkeistä osaa pankin osoitteeseen.",
   },
   {

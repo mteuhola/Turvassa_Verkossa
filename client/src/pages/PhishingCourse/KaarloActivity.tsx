@@ -33,7 +33,7 @@ export default function KaarloActivity({
     <div className={styles.root} data-course="phishing">
       <Navbar
         {...textSizeProps}
-        backTo="/course/phishing"
+        backTo="/kurssi/tietojenkalastelu"
         backLabel="Takaisin aiheisiin"
       />
       <CourseBook
@@ -107,7 +107,7 @@ export default function KaarloActivity({
             <div className={styles.actions}>
               <Link
                 className={`${styles.action} ${styles.primaryAction}`}
-                to="/course/phishing/quiz"
+                to="/kurssi/tietojenkalastelu/tietovisa"
               >
                 Jatka tietovisaan
               </Link>

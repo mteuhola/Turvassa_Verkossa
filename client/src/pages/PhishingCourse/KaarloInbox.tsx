@@ -2,10 +2,33 @@ import { useRef, useState } from "react";
 import { CharacterPortrait } from "../../components/CourseGuide";
 import { kaarloEmails, isKaarloDecisionCorrect } from "./kaarloEmails";
 import KaarloFeedback from "./KaarloFeedback";
+import InspectableLink from "./InspectableLink";
 import { PracticeInbox, PracticeMessageList } from "./PracticeInbox";
 import styles from "./PhishingCourse.module.css";
 
 type Action = "report" | "restore";
+
+function KaarloLink({
+  text,
+  destination,
+}: {
+  text: string;
+  destination: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <span className={styles.emailPart}>
+      <InspectableLink
+        id="kaarlo"
+        text={text}
+        destination={destination}
+        expanded={expanded}
+        onToggle={() => setExpanded(!expanded)}
+      />
+    </span>
+  );
+}
+
 export default function KaarloInbox({
   onComplete,
   onSelect,
@@ -59,7 +82,7 @@ export default function KaarloInbox({
     <section aria-label="Kaarlon harjoitussähköposti">
       <p>
         Avaa viestejä haluamassasi järjestyksessä. Ilmoita huijausviestit
-        tietojenkalasteluksi <strong>varoitus- ja roskakoripainikkeella</strong>
+        tietojenkalasteluksi <strong>Ilmoita huijaukseksi</strong> -painikkeella
         . Jätä muut viestit saapuneisiin. Kun olet valmis, voit painaa{" "}
         <strong>Valmis</strong> -painiketta. Linkkejä ei tarvitse avata tehtävän
         suorittamiseksi.
@@ -136,6 +159,7 @@ export default function KaarloInbox({
                         title="Ilmoita tietojenkalasteluksi ja siirrä roskapostiin"
                         onClick={() => act("report")}
                       >
+                        <strong>Ilmoita huijaukseksi</strong>
                         <svg
                           viewBox="0 0 24 24"
                           width="24"
@@ -212,16 +236,7 @@ export default function KaarloInbox({
                       {email.paragraphs.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>
                       ))}
-                      {email.link && (
-                        <a
-                          href={email.link.destination}
-                          title={email.link.destination}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {email.link.text}
-                        </a>
-                      )}
+                      {email.link && <KaarloLink {...email.link} />}
                     </div>
                   </article>
                 </>

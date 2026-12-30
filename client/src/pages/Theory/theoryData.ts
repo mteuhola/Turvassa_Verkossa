@@ -72,8 +72,8 @@ export const courseIntroductions: Record<string, TheoryContent> = {
         heading: "Muita epäilyttäviä merkkejä",
         paragraphs: [
           "Odottamaton tapahtuma: Voit saada viestin arvontavoitosta, vaikka et ole osallistunut arvontaan. Myös paketin saapumisilmoitus voi herättää epäilyksen, jos ei ole itse tilannut verkosta mitään.",
-          'Outo osoite: Viesti näyttää tulevan pankilta, mutta lähettäjän osoite tai viestin linkki näyttää kummalliselta. Esimerkiksi "microsoft.com" -> "rnicrosoft.com".',
-          "Epäilyttävä linkki: Linkki voi johtaa eri sivulle kuin viestissä kerrotaan. Luotettavalta näyttävä linkki ei siis aina vie sille verkkosivulle kuin se antaa ymmärtää.",
+          'Outo osoite: Viesti näyttää tulevan pankilta, mutta lähettäjän osoite tai viestin linkki näyttää kummalliselta. Esimerkiksi "microsoft.com" voi muuttua muotoon "rnicrosoft.com".',
+          "Epäilyttävä linkki: Linkki voi johtaa eri sivulle kuin viestissä kerrotaan. Luotettavalta näyttävä linkki ei siis aina vie sille sivulle, jolle se näyttää vievän.",
           "Odottamaton liite: Viestin mukana voi tulla tiedosto, jonka avaaminen voi asentaa haittaohjelman laitteellesi. Älä avaa epäilyttävän viestin liitteitä.",
           "Salailu: Huijari voi yrittää estää sinua kysymästä neuvoa muilta. Näin hän yrittää estää huijauksen paljastumisen.",
         ],
@@ -145,7 +145,7 @@ export const courseIntroductions: Record<string, TheoryContent> = {
 export const passwordTheory: TheoryContent = {
   sections: [
     {
-      heading: "Miten kaikki salasanat voi muistaa?",
+      heading: "Kuinka kaikki salasanat voi muistaa?",
       paragraphs: [
         "Eri palveluihin kertyy helposti monta salasanaa. Niitä kaikkia ei tarvitse muistaa ulkoa.",
         "Apuna voi käyttää esimerkiksi muistivihkoa tai salasanojen hallintaohjelmaa.",

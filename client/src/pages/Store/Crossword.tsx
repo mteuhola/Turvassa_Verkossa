@@ -74,12 +74,12 @@ export default function Crossword() {
   const current = clues.find((clue) => clue.number === active)!;
   const cells = Array.from({ length: gridSize ** 2 }, () => ({
     used: false,
-    numbers: [] as number[],
+    starts: [] as typeof clues,
     letter: "",
   }));
   for (const clue of clues) {
     const start = clue.row * gridSize + clue.col;
-    cells[start].numbers.push(clue.number);
+    cells[start].starts.push(clue);
     Array.from(clue.word).forEach((letter, i) => {
       const cell = cells[start + i * (clue.down ? gridSize : 1)];
       cell.used = true;
@@ -104,9 +104,14 @@ export default function Crossword() {
       >
         {cells.map((cell, i) => (
           <span key={i} className={cell.used ? styles.square : undefined}>
-            {cell.numbers.length > 0 && (
-              <small>{cell.numbers.sort((a, b) => a - b).join(", ")}</small>
-            )}
+            {cell.starts.map((clue) => (
+              <span
+                key={clue.number}
+                className={clue.down ? styles.downNumber : styles.acrossNumber}
+              >
+                {clue.number}
+              </span>
+            ))}
             {cell.letter}
           </span>
         ))}

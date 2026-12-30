@@ -30,7 +30,7 @@ export default function RaijaActivity({
     <div className={shared.root} data-course="financial-fraud">
       <Navbar
         {...textSizeProps}
-        backTo="/course/financial-fraud"
+        backTo="/kurssi/sijoitus-ja-romanssihuijaukset"
         backLabel="Takaisin aiheisiin"
       />
       <CourseBook className={styles.main}>
@@ -139,7 +139,7 @@ export default function RaijaActivity({
             <TopicCompletionProgress />
             <Link
               className={shared.continueLink}
-              to="/course/financial-fraud/quiz"
+              to="/kurssi/sijoitus-ja-romanssihuijaukset/tietovisa"
             >
               Jatka tietovisaan
             </Link>

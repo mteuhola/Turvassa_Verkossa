@@ -155,7 +155,7 @@ export default function PasswordCourse({
       topic: {
         ...topic,
         kind: "theory" as const,
-        title: mode === "introduction" ? "Johdanto" : "Salasanojen ylläpito",
+        title: mode === "introduction" ? "Johdanto" : "Salasanojen muistaminen",
         content:
           mode === "introduction"
             ? courseIntroductions.passwords
@@ -181,7 +181,7 @@ export default function PasswordCourse({
     <div className={styles.root} data-course="passwords">
       <Navbar
         {...textSizeProps}
-        backTo="/course/passwords"
+        backTo="/kurssi/salasanat"
         backLabel="Takaisin aiheisiin"
       />
       <CourseBook className={styles.main}>
@@ -595,7 +595,7 @@ export default function PasswordCourse({
               <div className={styles.actions}>
                 <Link
                   className={styles.primaryLink}
-                  to="/course/passwords/help-sanna"
+                  to="/kurssi/salasanat/auta-sannaa"
                 >
                   Seuraava aihe
                 </Link>

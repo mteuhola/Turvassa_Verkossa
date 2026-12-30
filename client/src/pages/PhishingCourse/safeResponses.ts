@@ -49,7 +49,8 @@ export const safeResponseScenarios = [
     ],
   },
   {
-    sender: "Leena Hirvonen",
+    channel: "sms",
+    sender: "Tuntematon numero",
     address: "leena@hirvonen44.fi",
     subject: "Voisitko auttaa laskun kanssa?",
     time: "Tänään klo 11.02",
@@ -57,20 +58,20 @@ export const safeResponseScenarios = [
       "Hei!",
       "Verkkopankkini ei toimi. Voisitko maksaa puolestani 85 euron laskun tänään? Maksan sinulle takaisin huomenna.",
       "Minulla on uusi numero. Soita tähän, niin annan laskun tiedot.",
-      "Terveisin, Leena",
+      "Terveisin, ystäväsi Leena Hirvonen",
     ],
     questions: [
       {
         prompt: "Leena pyytää sinua soittamaan uuteen numeroon. Mitä teet?",
         choices: [
           {
-            label: "Soitan Leenan tuttuun numeroon.",
+            label: "Soitan Leenan numeroon, jonka kautta olet aiemmin ollut häneen yhteydessä.",
             feedback:
               "Oikein. Voit kysyä Leenalta tutusta numerosta, lähettikö hän pyynnön.",
             correct: true,
           },
           {
-            label: "Soitan viestissä annettuun uuteen numeroon.",
+            label: "Soitan viestissä lukevaan uuteen numeroon.",
             feedback:
               "Viestissä annetussa numerossa voi vastata joku muu kuin Leena.",
             correct: false,

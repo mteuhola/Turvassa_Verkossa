@@ -659,6 +659,48 @@
   margin: 0;
   padding: 16px var(--panel-padding);
 }
+.sms {
+  max-width: 52ch;
+  border: 1px solid var(--course-ink);
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.smsHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--course-tint);
+}
+.smsAvatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--course-ink);
+  color: #fff;
+  font-weight: 700;
+}
+.smsHeader h3,
+.smsBubble p {
+  margin: 0;
+}
+.smsBubble {
+  margin: 20px 10% 4px 16px;
+  padding: 12px 16px;
+  border-radius: 20px 20px 20px 4px;
+  background: var(--course-tint);
+}
+.smsBubble p + p {
+  margin-top: 0.5em;
+}
+.sms small {
+  display: block;
+  margin: 0 16px 12px;
+}
 .practiceAnswerChoices {
   display: grid;
   gap: 12px;

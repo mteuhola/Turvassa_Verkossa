@@ -83,8 +83,10 @@ export default function FeedbackForm({ onResetProgress }: { onResetProgress: () 
         <p id="feedback-hint" className={styles.hint}>
           Kerro, mikä toimi tai mitä voisi parantaa. Enintään 5000 merkkiä.
           <br />
+          Palautteen mukana tallennetaan selainkohtainen tunniste, joka helpottaa palautteiden lajittelussa.
+          <br />
           <strong>
-            Älä sisällytä henkilötietojasi kuten nimeä palautteeseen.
+          Älä sisällytä henkilötietojasi kuten nimeä palautteeseen.
           </strong>
         </p>
         <textarea

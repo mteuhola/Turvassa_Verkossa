@@ -65,36 +65,53 @@ export default function SafeActionSequence({
         Viesti {index + 1}/{safeResponseScenarios.length}
       </h2>
       <p>Lue viesti ja vastaa kysymyksiin.</p>
-      <article
-        className={styles.practiceMessage}
-        aria-labelledby="practice-subject"
-      >
-        <header className={styles.emailHeader}>
-          <h3 id="practice-subject" className={styles.subject}>
-            {scenario.subject}
-          </h3>
-          <dl className={styles.emailMetadata}>
-            <dt>Lähettäjä</dt>
-            <dd>
-              {scenario.sender}
-              <br />
-              {scenario.address}
-            </dd>
-            <dt>Saapunut</dt>
-            <dd>{scenario.time}</dd>
-          </dl>
-        </header>
-        <div className={styles.emailBody}>
-          {scenario.paragraphs.map((paragraph) => (
-            <p className={styles.emailParagraph} key={paragraph}>
-              {paragraph}
-            </p>
-          ))}
-          {"link" in scenario && (
-            <p className={styles.emailParagraph}>{scenario.link}</p>
-          )}
-        </div>
-      </article>
+      {"channel" in scenario && scenario.channel === "sms" ? (
+        <article className={styles.sms} aria-labelledby="sms-sender">
+          <header className={styles.smsHeader}>
+            <span className={styles.smsAvatar} aria-hidden="true">
+              {scenario.sender.charAt(0)}
+            </span>
+            <h3 id="sms-sender">{scenario.sender}</h3>
+          </header>
+          <div className={styles.smsBubble}>
+            {scenario.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+          <small>{scenario.time}</small>
+        </article>
+      ) : (
+        <article
+          className={styles.practiceMessage}
+          aria-labelledby="practice-subject"
+        >
+          <header className={styles.emailHeader}>
+            <h3 id="practice-subject" className={styles.subject}>
+              {scenario.subject}
+            </h3>
+            <dl className={styles.emailMetadata}>
+              <dt>Lähettäjä</dt>
+              <dd>
+                {scenario.sender}
+                <br />
+                {scenario.address}
+              </dd>
+              <dt>Saapunut</dt>
+              <dd>{scenario.time}</dd>
+            </dl>
+          </header>
+          <div className={styles.emailBody}>
+            {scenario.paragraphs.map((paragraph) => (
+              <p className={styles.emailParagraph} key={paragraph}>
+                {paragraph}
+              </p>
+            ))}
+            {"link" in scenario && (
+              <p className={styles.emailParagraph}>{scenario.link}</p>
+            )}
+          </div>
+        </article>
+      )}
       <section
         className={styles.practiceDecision}
         aria-labelledby="practice-question"

@@ -261,7 +261,11 @@ function InvestmentActivity({
                     </figcaption>
                   </figure>
                 )}
-                <div className={styles.cards} aria-label="Lajiteltavat kohdat">
+                <div
+                  className={styles.cards}
+                  role="group"
+                  aria-label="Lajiteltavat kohdat"
+                >
                   {remaining.map((part) => (
                     <div key={part.id}>{renderCard(part)}</div>
                   ))}

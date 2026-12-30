@@ -141,6 +141,7 @@ export default function KaarloInbox({
                   </div>
                   <div
                     className={styles.mailCommandBar}
+                    role="group"
                     aria-label="Viestin toiminnot"
                   >
                     {actions[email.id] === "report" ? (
